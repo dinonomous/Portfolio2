@@ -1,0 +1,12 @@
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none;
+  display: grid; place-items: center; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 999px; background: var(--white); color: var(--black); opacity: 0;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease;
+}
+.cursor[data-visible="true"] { opacity: 0.85; }
+.cursor span { font: 400 0.95rem/1 var(--bebas); letter-spacing: 0.06em; white-space: nowrap; opacity: 0; transition: opacity 0.15s ease; }
+.cursor[data-label="true"] { width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; mix-blend-mode: normal; }
+.cursor[data-label="true"] span { opacity: 1; }
+@media not ((hover: hover) and (pointer: fine)) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { display: none; } }

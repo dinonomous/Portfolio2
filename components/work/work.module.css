@@ -1,0 +1,69 @@
+/* Case study page + interview-mode deck. Uses the global tokens and helpers from app/globals.css. */
+
+/* ---------- Case study ---------- */
+.header { overflow: hidden; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.header :global(.dots) { width: clamp(14rem, 40vw, 26rem); right: -6rem; top: -4rem; }
+.header > :global(.container) { position: relative; }
+.back { display: inline-block; margin-bottom: clamp(2rem, 6vw, 3.5rem); font: 400 1.2rem/1 var(--bebas); letter-spacing: 0.05em; text-decoration: none; }
+.back:hover { color: var(--yellow); }
+.kicker { font: 400 1.15rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--yellow); }
+.title { position: relative; font-size: clamp(3.5rem, 14vw, 9rem); margin-block: 0.4rem 1.25rem; overflow-wrap: anywhere; text-shadow: 4px 4px 0 var(--blue); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 1.5rem; font-size: 1.05rem; }
+.note { font: 400 1.1rem/1 var(--bebas); letter-spacing: 0.05em; padding: 0.55rem 0.8rem; border-radius: 999px; border: 1.5px dashed currentColor; opacity: 0.9; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+.actions kbd { font: inherit; background: var(--black); color: var(--yellow); border-radius: 4px; padding: 0.1rem 0.35rem; }
+
+.tldr p { font: 400 clamp(1.25rem, 3vw, 1.75rem)/1.45 var(--read); max-width: 40ch; margin-bottom: 2rem; }
+.metrics { list-style: none; display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.metrics li { display: grid; gap: 0.25rem; }
+.metrics b { font: 400 clamp(3rem, 11vw, 5.5rem)/0.9 var(--bebas); font-weight: 400; color: var(--yellow); text-shadow: 3px 3px 0 var(--black); }
+.metrics span { font-size: 1rem; opacity: 0.9; }
+
+.sectionTitle { font-size: clamp(2.5rem, 8vw, 5rem); margin-block: 0.75rem clamp(1.25rem, 3vw, 2rem); overflow-wrap: anywhere; max-width: 22ch; }
+.prose { display: grid; gap: 1.1rem; }
+.prose p { font: 400 clamp(1.05rem, 1.7vw, 1.2rem)/1.7 var(--read); max-width: 65ch; }
+
+/* Pipeline always sits on a dark card: its yellow stages vanish on yellow/lilac bands */
+.pipeBox { background: var(--black); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); margin-bottom: 2rem; box-shadow: 6px 6px 0 0 var(--blue); max-width: 100%; }
+:global(.band--blue) .pipeBox, :global(.band--black) .pipeBox { box-shadow: 6px 6px 0 0 var(--yellow); }
+
+.pager { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.pager a { display: grid; gap: 0.35rem; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: var(--black); color: var(--white); text-decoration: none; box-shadow: 6px 6px 0 0 var(--blue); transition: transform 0.15s ease; }
+.pager a:hover { transform: translate(-2px, -2px); }
+.pager a span { font: 400 1rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--yellow); }
+.pager a b { font: 400 clamp(1.8rem, 5vw, 2.6rem)/0.95 var(--bebas); font-weight: 400; overflow-wrap: anywhere; }
+.pager .next { text-align: right; }
+
+/* ---------- Interview mode ---------- */
+.deck { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; gap: 1rem; padding: clamp(0.75rem, 2.5vw, 2rem); background: var(--black); }
+.slide {
+  --fg: var(--black); --bg: var(--yellow); --accent: var(--red);
+  position: relative; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 3.5rem); border-radius: 1.5rem;
+  background: var(--bg); color: var(--fg); box-shadow: 8px 8px 0 0 var(--blue);
+  view-transition-name: slide;
+}
+.slide[data-c="1"] { --bg: var(--white); }
+.slide[data-c="2"] { --bg: var(--blue); --fg: var(--white); --accent: var(--yellow); box-shadow: 8px 8px 0 0 var(--yellow); }
+.slide[data-c="3"] { --bg: var(--red); --fg: var(--white); --accent: var(--yellow); }
+.orn {
+  position: absolute; right: -4rem; top: -4rem; width: clamp(12rem, 30vw, 22rem); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fg) 35%, transparent) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+}
+.bar { position: relative; z-index: 1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; font: 400 clamp(1rem, 1.8vw, 1.4rem)/1.2 var(--bebas); letter-spacing: 0.05em; }
+.body { position: relative; z-index: 1; display: grid; align-content: center; gap: clamp(0.75rem, 2vw, 1.5rem); min-width: 0; }
+.k { font: 400 clamp(1.1rem, 2vw, 1.6rem)/1 var(--bebas); letter-spacing: 0.08em; color: var(--accent); }
+.slideTitle { font-size: clamp(2.5rem, 7.5vw, 6.5rem); overflow-wrap: anywhere; max-width: 20ch; }
+.big { font-size: clamp(3.5rem, 13vw, 11rem); }
+.body p { font: 400 clamp(1.1rem, 2.3vw, 1.9rem)/1.45 var(--read); max-width: 46ch; }
+.slide .metrics b { color: var(--fg); text-shadow: 3px 3px 0 var(--accent); }
+.slide .pipeBox { margin: 0; box-shadow: none; }
+.slide .pipeBox li span { font-size: clamp(1rem, 2.2vw, 1.8rem); }
+.slideLinks { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.controls { display: flex; align-items: center; gap: 0.75rem; color: var(--white); }
+.controls :global(.btn) { min-width: 2.75rem; }
+.progress { flex: 1; display: grid; gap: 0.35rem; font: 400 1.1rem/1 var(--bebas); letter-spacing: 0.05em; text-align: center; }
+.track { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--white) 20%, transparent); overflow: hidden; }
+.fill { height: 100%; background: var(--yellow); transition: width 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }

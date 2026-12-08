@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Baumans, Bebas_Neue, Lexend } from "next/font/google";
 import { profile } from "@/content/profile";
+import { work } from "@/content/work";
+import { JsonLd } from "@/components/JsonLd";
+import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas", display: "swap" });
@@ -32,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        <JsonLd />
+        <CommandPalette projects={work.map(({ slug, name }) => ({ slug, name }))} />
       </body>
     </html>
   );

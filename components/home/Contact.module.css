@@ -1,0 +1,48 @@
+.lede { max-width: 40rem; font-size: 1.15rem; }
+.rows { list-style: none; display: grid; gap: 2rem; margin-top: 2.5rem; max-width: 46rem; }
+.row { display: flex; align-items: center; min-width: 0; }
+.round {
+  flex: none; width: 60px; height: 60px; display: grid; place-items: center;
+  border: 2px solid var(--white); border-radius: 50%; box-shadow: var(--blueshadow);
+}
+.line { flex: none; width: 2rem; height: 3px; border-radius: 1.5px; background: var(--white); }
+.body {
+  flex: 1; min-width: 0; display: grid; gap: 0.4rem; padding: 1rem 1.25rem;
+  border: 2px solid var(--white); border-radius: 35px; box-shadow: var(--blueshadow);
+}
+.body h3 { font-size: 1.6rem; }
+.value { color: var(--yellow); font-size: 1.15rem; overflow-wrap: anywhere; }
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.email a { text-decoration-color: var(--yellow); text-underline-offset: 4px; }
+.copy {
+  min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999px;
+  background: var(--white); color: var(--black); box-shadow: var(--blueshadow); font: 400 1.05rem/1 var(--bebas); letter-spacing: 0.05em;
+}
+.copied { font-size: 0.9rem; color: var(--yellow); }
+.sites { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.sites a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--yellow); text-underline-offset: 4px; }
+.sites a:not(:hover) { text-decoration: none; }
+
+.footer { border-top: 3px solid var(--white); padding-block: 1.5rem 2rem; }
+.footInner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.footInner p { font: 400 1.25rem/1.2 var(--bebas); letter-spacing: 0.05em; }
+.footLinks { list-style: none; display: flex; gap: 0.75rem; }
+.footIco {
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 10px;
+  background: var(--black); border: 2px solid var(--white); box-shadow: var(--blueshadow);
+}
+.toTop {
+  position: fixed; z-index: 20; right: var(--gutter); bottom: 1rem; width: 2.75rem; height: 2.75rem;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--black); border: 2px solid var(--white); box-shadow: var(--blueshadow);
+}
+/* Fade in once the visitor has scrolled; visible by default where unsupported */
+@supports (animation-timeline: scroll()) {
+  .toTop { animation: show linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
+  @keyframes show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+}
+@media (max-width: 40rem) {
+  .round { width: 48px; height: 48px; }
+  .line { width: 1rem; }
+  .body { padding: 0.9rem 1rem; border-radius: 24px; }
+}

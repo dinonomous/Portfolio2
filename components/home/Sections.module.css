@@ -1,0 +1,73 @@
+/* Skills (yellow) */
+.skillGrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1.25rem; }
+.skillCard {
+  display: grid; align-content: start; gap: 1rem; padding: 1.4rem; min-width: 0;
+  background: var(--yellow); border: 2px solid var(--black); border-radius: 35px;
+  box-shadow: rgba(0, 0, 0, 0.45) 0 4px 12px;
+}
+.skillCard h3 { font-size: 2rem; }
+.skillCard :global(.chips) { list-style: none; }
+.skillCard :global(.chip) { background: var(--black); color: var(--yellow); border-color: var(--black); }
+
+/* Recognition (lilac) */
+.featured {
+  position: relative; overflow: hidden; display: grid; justify-items: start; gap: 0.9rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 2rem; background: var(--black); color: var(--white);
+  box-shadow: 8px 8px 1px 1px var(--blue);
+}
+.featured h3 { font-size: clamp(2.3rem, 6vw, 4rem); color: var(--yellow); max-width: 22ch; position: relative; }
+.featured > * { position: relative; }
+.featured > .featuredDots { position: absolute; width: 18rem; right: -5rem; bottom: -6rem; }
+.eyebrow { font: 400 1.1rem/1 var(--bebas); letter-spacing: 0.08em; opacity: 0.85; }
+.subhead { font-size: clamp(2rem, 5vw, 2.75rem); margin: clamp(2.5rem, 6vw, 3.5rem) 0 1rem; }
+.achievements { display: grid; gap: 0.75rem; padding-left: 1.25rem; max-width: 52rem; }
+.achievements li::marker { color: var(--red); }
+.certGrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }
+.cert {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 0.6rem; padding: 0.75rem; min-width: 0;
+  background: var(--black); color: var(--white); border-radius: 1.25rem; box-shadow: var(--blueshadow);
+}
+.cert p { font-size: 0.92rem; line-height: 1.35; }
+.certImg { position: relative; aspect-ratio: 4 / 3; border-radius: 0.75rem; overflow: hidden; background: #1a1530; }
+.certImg img { object-fit: contain; }
+.verify {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem;
+  border: 2px solid var(--white); border-radius: 999px; font: 400 1.05rem/1 var(--bebas); letter-spacing: 0.05em; text-decoration: none;
+}
+.verify:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+
+/* Experience (maroon): the old alternating bordered accordions, now native <details> */
+.accordion { display: grid; }
+.item { border-top: 2px solid var(--white); }
+.item:nth-child(odd) { border-right: 2px solid var(--white); border-radius: 0 35px 35px 0; margin-right: 1.5rem; }
+.item:nth-child(even) { border-left: 2px solid var(--white); border-radius: 35px 0 0 35px; margin-left: 1.5rem; }
+.item:last-child { border-bottom: 2px solid var(--white); }
+.item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem;
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem); min-height: 2.75rem; border-radius: inherit;
+}
+.item summary::-webkit-details-marker { display: none; }
+.sumMain { display: grid; gap: 0.3rem; flex: 1; min-width: 0; }
+.roleTitle { font: 400 clamp(1.6rem, 4vw, 2.2rem)/1 var(--bebas); color: var(--yellow); letter-spacing: 0.02em; }
+.company { font: 400 1.25rem/1.1 var(--bebas); letter-spacing: 0.05em; }
+.meta { font-size: 0.9rem; opacity: 0.8; }
+.sumText { font-size: 0.98rem; }
+.toggle {
+  flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--white);
+  background: url("/assets/arrow-to-down-left-svgrepo-com.svg") center / 55% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) { .toggle { transition: rotate 0.25s ease; } }
+.item[open] .toggle { rotate: -90deg; }
+.body { display: grid; gap: 1rem; padding: 0 clamp(1rem, 3vw, 1.75rem) 1.5rem; }
+.bullets { display: grid; gap: 0.6rem; padding-left: 1.2rem; max-width: 60rem; }
+.bullets li::marker { color: var(--yellow); }
+.body :global(.chips) { list-style: none; }
+.eduTitle { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: clamp(3rem, 7vw, 4.5rem) 0 1.25rem; }
+.edu { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.25rem; }
+.edu li { display: grid; align-content: start; gap: 0.5rem; padding: 1.4rem; border: 2px solid var(--white); border-radius: 35px; box-shadow: 4px 4px 0 0 var(--black); }
+.edu h3 { font-size: 1.9rem; color: var(--yellow); }
+
+@media (max-width: 40rem) {
+  .item:nth-child(odd) { margin-right: 0.5rem; }
+  .item:nth-child(even) { margin-left: 0.5rem; }
+}
