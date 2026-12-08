@@ -1,0 +1,4 @@
+.pipeline { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: center; }
+.pipeline li { display: flex; align-items: center; gap: 0.4rem; }
+.stage { font: 400 1.05rem/1.1 var(--bebas); letter-spacing: 0.04em; color: var(--black); background: var(--yellow); border-radius: 6px; padding: 0.4rem 0.55rem; }
+.arrow { color: var(--yellow); font-family: var(--bebas); font-size: 1.2rem; }
