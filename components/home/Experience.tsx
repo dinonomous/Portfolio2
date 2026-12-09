@@ -8,7 +8,8 @@ export function Experience() {
       <div className="curve curve--white" aria-hidden="true" />
       <div className="container">
         <h2 id="exp-title" className="section-title">Experience</h2>
-        <div id="exp-list" className={styles.accordion}>
+        <div id="exp-track" className={styles.track} style={{ "--n": experience.length } as React.CSSProperties}>
+        <div className={`${styles.accordion} ${styles.stage}`}>
           {experience.map((r, i) => (
             <details key={r.company} className={styles.item} open={i === 0}>
               <summary>
@@ -31,8 +32,9 @@ export function Experience() {
             </details>
           ))}
         </div>
+        </div>
 
-        <ScrollOpen target="exp-list" />
+        <ScrollOpen track="exp-track" />
 
         <h2 id="edu-title" className={styles.eduTitle}>Education</h2>
         <ul className={styles.edu} aria-labelledby="edu-title">

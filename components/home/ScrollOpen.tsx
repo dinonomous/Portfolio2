@@ -1,29 +1,52 @@
 "use client";
 import { useEffect } from "react";
 
-// Opens the <details> whose summary sits under a line 35% down the screen and closes the rest.
-// The opened item is held in place (scroll compensation) so closing items above it doesn't yank the page.
-export function ScrollOpen({ target }: { target: string }) {
+// Pinned scrollytelling for the experience list. The track has a fixed height and the list is sticky
+// inside it, so scroll progress through the track picks which <details> is open. Opening and closing
+// items never changes the page height, so there is nothing to compensate and nothing can jump.
+// Below the media query (phones, short screens, reduced motion) it stays a plain click accordion.
+const PINNED = "(min-width: 48rem) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
+
+export function ScrollOpen({ track }: { track: string }) {
   useEffect(() => {
-    const root = document.getElementById(target);
-    if (!root) return;
-    const items = [...root.querySelectorAll<HTMLDetailsElement>(":scope > details")];
+    const el = document.getElementById(track);
+    if (!el) return;
+    const items = [...el.querySelectorAll<HTMLDetailsElement>("details")];
+    const mq = matchMedia(PINNED);
     let frame = 0;
-    const check = () => {
-      const line = innerHeight * 0.35;
-      const item = items.find((d) => {
-        const r = d.querySelector("summary")!.getBoundingClientRect();
-        return r.top <= line && r.bottom > line;
-      });
-      if (!item || items.every((d) => d.open === (d === item))) return;
-      const before = item.getBoundingClientRect().top;
-      items.forEach((d) => { d.open = d === item; });
-      const shift = item.getBoundingClientRect().top - before;
-      if (shift) window.scrollBy({ top: shift, behavior: "instant" });
+
+    const span = () => el.offsetHeight - el.firstElementChild!.clientHeight; // scrollable distance
+    const sync = () => {
+      const p = Math.min(Math.max(-el.getBoundingClientRect().top / span(), 0), 0.999);
+      const i = Math.floor(p * items.length);
+      items.forEach((d, k) => { d.open = k === i; });
     };
-    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(check); };
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(frame); removeEventListener("scroll", onScroll); };
-  }, [target]);
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(sync); };
+    // A click on a summary scrolls to that item's stretch of the track instead of toggling.
+    const onClick = (e: MouseEvent) => {
+      const s = (e.target as Element).closest("summary");
+      if (!s) return;
+      e.preventDefault();
+      const i = items.indexOf(s.parentElement as HTMLDetailsElement);
+      const top = el.getBoundingClientRect().top + scrollY + ((i + 0.5) / items.length) * span();
+      window.scrollTo({ top, behavior: "smooth" });
+    };
+
+    const setup = () => {
+      cleanup();
+      if (!mq.matches) return;
+      addEventListener("scroll", onScroll, { passive: true });
+      el.addEventListener("click", onClick);
+      sync();
+    };
+    const cleanup = () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", onScroll);
+      el.removeEventListener("click", onClick);
+    };
+    setup();
+    mq.addEventListener("change", setup);
+    return () => { cleanup(); mq.removeEventListener("change", setup); };
+  }, [track]);
   return null;
 }
