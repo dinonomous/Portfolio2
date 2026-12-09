@@ -40,11 +40,11 @@ h1, h2, h3, h4 { font-family: var(--bebas); font-weight: 400; letter-spacing: 0.
 /* Layout helpers */
 .container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 .band { position: relative; padding-block: clamp(4rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
-.band--black { background: var(--black); color: var(--white); }
-.band--blue { background: var(--blue); color: var(--white); }
-.band--yellow { background: var(--yellow); color: var(--black); }
-.band--white { background: var(--white); color: var(--black); }
-.band--red { background: var(--red); color: var(--white); }
+.band--black { --bg: var(--black); background: var(--bg); color: var(--white); }
+.band--blue { --bg: var(--blue); background: var(--bg); color: var(--white); }
+.band--yellow { --bg: var(--yellow); background: var(--bg); color: var(--black); }
+.band--white { --bg: var(--white); background: var(--bg); color: var(--black); }
+.band--red { --bg: var(--red); background: var(--bg); color: var(--white); }
 .section-title { font-size: clamp(3rem, 9vw, 6rem); margin-bottom: clamp(1.5rem, 4vw, 2.5rem); text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18); }
 
 /* Section dividers: the original hand-drawn curve_line SVGs from v2, repeated across the top of a band.
@@ -59,6 +59,8 @@ h1, h2, h3, h4 { font-family: var(--bebas); font-weight: 400; letter-spacing: 0.
 .curve--white { --curve: url("/assets/curve_line3.svg"); }
 .curve--red { --curve: url("/assets/curve_line4.svg"); }
 
+@property --fade { syntax: "<number>"; inherits: true; initial-value: 0; }
+
 /* "View more": native <details> whose summary is a .btn. */
 .more { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .more summary { list-style: none; width: fit-content; margin-inline: auto; }
@@ -72,12 +74,15 @@ h1, h2, h3, h4 { font-family: var(--bebas); font-weight: 400; letter-spacing: 0.
     .band:not(.band--black) { view-timeline: --band block; }
     .band:not(.band--black) > .container > .section-title {
       position: sticky; top: 0.75rem; z-index: 3; width: fit-content;
-      padding: 0.05em 0.25em; margin-left: -0.25em; border-radius: 0.2em; transform-origin: 0 0;
+      transform-origin: 0 0;
       animation: title-shrink linear both; animation-timeline: --band; animation-range: contain 5rem contain 14rem;
     }
-    @keyframes title-shrink {
-      to { scale: 0.45; background: var(--black); color: var(--yellow); box-shadow: 0.12em 0.12em 0 0 var(--yellow); text-shadow: none; }
+    /* Full-width strip in the band's own color behind the stuck title, fading out at the bottom. */
+    .band:not(.band--black) > .container > .section-title::before {
+      content: ""; position: absolute; z-index: -1; inset: -0.4em -300vw -0.9em;
+      background: linear-gradient(var(--bg) 60%, transparent); opacity: var(--fade);
     }
+    @keyframes title-shrink { to { scale: 0.45; --fade: 1; } }
   }
 }
 
