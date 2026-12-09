@@ -1,13 +1,20 @@
-/* Skills (yellow) */
-.skillGrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1.25rem; }
-.skillCard {
-  display: grid; align-content: start; gap: 1rem; padding: 1.4rem; min-width: 0;
-  background: var(--yellow); border: 2px solid var(--black); border-radius: 35px;
-  box-shadow: rgba(0, 0, 0, 0.45) 0 4px 12px;
+/* Skills: one dark spec sheet on the yellow band, a row per group. */
+.sheet {
+  display: grid; padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem);
+  background: var(--black); color: var(--white); border-radius: 1.5rem; box-shadow: 8px 8px 0 0 var(--blue);
 }
-.skillCard h3 { font-size: 2rem; }
-.skillCard :global(.chips) { list-style: none; }
-.skillCard :global(.chip) { background: var(--black); color: var(--yellow); border-color: var(--black); }
+.row {
+  display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; align-items: baseline; gap: 0.5rem 2rem;
+  padding-block: clamp(0.9rem, 2vw, 1.25rem);
+}
+.row + .row { border-top: 1px solid rgba(229, 212, 237, 0.16); }
+.row dt { font: 400 clamp(1.4rem, 2.5vw, 1.75rem)/1 var(--bebas); letter-spacing: 0.04em; color: var(--yellow); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tags li {
+  padding: 0.35rem 0.7rem; border-radius: 999px; font-size: 0.9rem; line-height: 1.2;
+  background: rgba(229, 212, 237, 0.08); border: 1px solid rgba(229, 212, 237, 0.22);
+}
+@media (max-width: 40rem) { .row { grid-template-columns: 1fr; } }
 
 /* Recognition (lilac) */
 .featured {
@@ -36,12 +43,17 @@
 }
 .verify:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
 
-/* Experience (maroon): the old alternating bordered accordions, now native <details> */
-.accordion { display: grid; }
-.item { border-top: 2px solid var(--white); }
-.item:nth-child(odd) { border-right: 2px solid var(--white); border-radius: 0 35px 35px 0; margin-right: 1.5rem; }
-.item:nth-child(even) { border-left: 2px solid var(--white); border-radius: 35px 0 0 35px; margin-left: 1.5rem; }
-.item:last-child { border-bottom: 2px solid var(--white); }
+/* Experience (maroon): native <details>. */
+/* One continuous serpentine line: each item draws its top and bottom edges plus one rounded side,
+   alternating right/left, and overlaps the next by the border width so the curves join exactly. */
+.accordion { display: grid; --line: 2px solid var(--white); --r: 35px; }
+.accordion, .accordion * { overflow-anchor: none; } /* ScrollOpen does its own scroll compensation */
+.item { border-block: var(--line); }
+.item + .item { margin-top: -2px; }
+.item:nth-child(odd) { border-right: var(--line); border-radius: 0 var(--r) var(--r) 0; }
+.item:nth-child(even) { border-left: var(--line); border-radius: var(--r) 0 0 var(--r); }
+.item:nth-child(odd) summary, .item:nth-child(odd) .body { padding-left: 0; }
+.item:nth-child(even) summary, .item:nth-child(even) .body { padding-right: 0; }
 .item summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem;
   padding: 1.25rem clamp(1rem, 3vw, 1.75rem); min-height: 2.75rem; border-radius: inherit;
@@ -63,11 +75,17 @@
 .bullets li::marker { color: var(--yellow); }
 .body :global(.chips) { list-style: none; }
 .eduTitle { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: clamp(3rem, 7vw, 4.5rem) 0 1.25rem; }
-.edu { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.25rem; }
-.edu li { display: grid; align-content: start; gap: 0.5rem; padding: 1.4rem; border: 2px solid var(--white); border-radius: 35px; box-shadow: 4px 4px 0 0 var(--black); }
-.edu h3 { font-size: 1.9rem; color: var(--yellow); }
+/* Education: a quiet two-column list, date on the left, matching the experience typography. */
+.edu { list-style: none; display: grid; }
+.edu li { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.4rem 2rem; padding-block: 1.25rem; border-top: 1px solid rgba(229, 212, 237, 0.3); }
+.edu li:last-child { border-bottom: 1px solid rgba(229, 212, 237, 0.3); }
+.edu li > div { display: grid; gap: 0.35rem; max-width: 46rem; }
+.eduWhen { font: 400 1.25rem/1.1 var(--bebas); letter-spacing: 0.05em; color: var(--yellow); }
+.edu h3 { font-size: clamp(1.6rem, 3.5vw, 2rem); }
+@media (max-width: 40rem) { .edu li { grid-template-columns: 1fr; } }
 
-@media (max-width: 40rem) {
-  .item:nth-child(odd) { margin-right: 0.5rem; }
-  .item:nth-child(even) { margin-left: 0.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .item[open] .body { animation: body-in 0.35s ease both; }
+  @keyframes body-in { from { opacity: 0; translate: 0 -0.5rem; } }
 }

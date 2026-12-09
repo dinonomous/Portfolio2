@@ -43,17 +43,17 @@ export function Work() {
   // Featured first, then the rest, in content order.
   const all = [...work.filter((w) => w.featured), ...work.filter((w) => !w.featured)];
   return (
-    <section id="work" aria-labelledby="work-title" className={`band band--blue ${styles.section}`}>
+    <section id="work" aria-labelledby="work-title" className="band band--blue">
       <div className="curve curve--black" aria-hidden="true" />
       <div className="container">
-        <h2 id="work-title" className={`section-title ${styles.title}`}>Projects</h2>
+        <h2 id="work-title" className="section-title">Projects</h2>
         <ul className={styles.list}>
           {all.slice(0, SHOWN).map((w) => <Card key={w.slug} w={w} />)}
         </ul>
-        <details className={styles.more}>
+        <details className="more">
           <summary className="btn btn--yellow">
-            <span className={styles.open}>View {all.length - SHOWN} more</span>
-            <span className={styles.close}>View less</span>
+            <span className="more-open">View {all.length - SHOWN} more</span>
+            <span className="more-close">View less</span>
           </summary>
           <ul className={styles.list}>
             {all.slice(SHOWN).map((w) => <Card key={w.slug} w={w} />)}

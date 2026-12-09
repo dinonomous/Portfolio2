@@ -12,27 +12,6 @@
   .card article { grid-template-columns: 1fr; }
 }
 
-.more { margin-top: clamp(1.25rem, 3vw, 2rem); }
-.more summary { list-style: none; width: fit-content; margin-inline: auto; }
-.more summary::-webkit-details-marker { display: none; }
-.more[open] summary { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
-.more[open] .open, .more:not([open]) .close { display: none; }
-
-/* Sticky title: stays at the top through the section and shrinks into a sticker once you scroll in. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: contain 0px contain 1px)) {
-    .section { view-timeline: --work block; }
-    .title {
-      position: sticky; top: 0.75rem; z-index: 3; width: fit-content;
-      padding: 0.05em 0.25em; margin-left: -0.25em; border-radius: 0.2em; transform-origin: 0 0;
-      animation: shrink linear both; animation-timeline: --work; animation-range: contain 5rem contain 14rem;
-    }
-    @keyframes shrink {
-      to { scale: 0.45; background: var(--black); color: var(--yellow); box-shadow: 0.12em 0.12em 0 0 var(--yellow); text-shadow: none; }
-    }
-  }
-}
-
 .kind { font: 400 1rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--white); opacity: 0.75; }
 .name { font-size: clamp(2.4rem, 6vw, 3rem); color: var(--yellow); }
 .stackLine { font: 400 1.1rem/1.25 var(--bebas); letter-spacing: 0.05em; opacity: 0.85; }

@@ -6,6 +6,25 @@ import styles from "./Sections.module.css";
 type Cert = { imgSrc: string; title: string; verify: string | null };
 const all: Cert[] = certs.jsonData.flatMap((g) => g.certificates as Cert[]);
 
+const SHOWN = 4;
+
+function CertCard({ c }: { c: Cert }) {
+  return (
+    <li className={styles.cert}>
+      <div className={styles.certImg}>
+        <Image src={encodeURI(c.imgSrc.replace(/^\./, ""))} alt={`${c.title} certificate`} fill
+          sizes="(max-width: 40rem) 90vw, (max-width: 64rem) 45vw, 18rem" />
+      </div>
+      <p>{c.title}</p>
+      {c.verify && (
+        <a href={c.verify} target="_blank" rel="noreferrer" className={styles.verify} data-cursor="verify">
+          Verify<span className="visually-hidden"> {c.title} (opens in a new tab)</span>
+        </a>
+      )}
+    </li>
+  );
+}
+
 export function Recognition() {
   return (
     <section id="certifications" aria-labelledby="cert-title" className="band band--white">
@@ -28,22 +47,14 @@ export function Recognition() {
         </ul>
 
         <h3 className={styles.subhead}>Certificates</h3>
-        <ul className={styles.certGrid}>
-          {all.map((c) => (
-            <li key={c.title} className={styles.cert}>
-              <div className={styles.certImg}>
-                <Image src={encodeURI(c.imgSrc.replace(/^\./, ""))} alt={`${c.title} certificate`} fill
-                  sizes="(max-width: 40rem) 90vw, (max-width: 64rem) 45vw, 18rem" />
-              </div>
-              <p>{c.title}</p>
-              {c.verify && (
-                <a href={c.verify} target="_blank" rel="noreferrer" className={styles.verify} data-cursor="verify">
-                  Verify<span className="visually-hidden"> {c.title} (opens in a new tab)</span>
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <ul className={styles.certGrid}>{all.slice(0, SHOWN).map((c) => <CertCard key={c.title} c={c} />)}</ul>
+        <details className="more">
+          <summary className="btn btn--yellow">
+            <span className="more-open">View {all.length - SHOWN} more certificates</span>
+            <span className="more-close">View less</span>
+          </summary>
+          <ul className={styles.certGrid}>{all.slice(SHOWN).map((c) => <CertCard key={c.title} c={c} />)}</ul>
+        </details>
       </div>
     </section>
   );

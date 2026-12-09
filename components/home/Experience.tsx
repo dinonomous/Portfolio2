@@ -1,4 +1,5 @@
 import { education, experience } from "@/content/profile";
+import { ScrollOpen } from "./ScrollOpen";
 import styles from "./Sections.module.css";
 
 export function Experience() {
@@ -7,7 +8,7 @@ export function Experience() {
       <div className="curve curve--white" aria-hidden="true" />
       <div className="container">
         <h2 id="exp-title" className="section-title">Experience</h2>
-        <div className={styles.accordion}>
+        <div id="exp-list" className={styles.accordion}>
           {experience.map((r, i) => (
             <details key={r.company} className={styles.item} open={i === 0}>
               <summary>
@@ -31,13 +32,18 @@ export function Experience() {
           ))}
         </div>
 
+        <ScrollOpen target="exp-list" />
+
         <h2 id="edu-title" className={styles.eduTitle}>Education</h2>
         <ul className={styles.edu} aria-labelledby="edu-title">
           {education.map((e) => (
             <li key={e.school}>
-              <h3>{e.school}</h3>
-              <p className={styles.meta}>{e.period} · {e.place}</p>
-              <p>{e.detail}</p>
+              <p className={styles.eduWhen}>{e.period}</p>
+              <div>
+                <h3>{e.school}</h3>
+                <p className={styles.meta}>{e.place}</p>
+                <p>{e.detail}</p>
+              </div>
             </li>
           ))}
         </ul>

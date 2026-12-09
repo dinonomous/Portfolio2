@@ -59,6 +59,28 @@ h1, h2, h3, h4 { font-family: var(--bebas); font-weight: 400; letter-spacing: 0.
 .curve--white { --curve: url("/assets/curve_line3.svg"); }
 .curve--red { --curve: url("/assets/curve_line4.svg"); }
 
+/* "View more": native <details> whose summary is a .btn. */
+.more { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.more summary { list-style: none; width: fit-content; margin-inline: auto; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.more[open] .more-open, .more:not([open]) .more-close { display: none; }
+
+/* Section titles stick to the top through their band and shrink into a sticker once you scroll in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: contain 0px contain 1px)) {
+    .band:not(.band--black) { view-timeline: --band block; }
+    .band:not(.band--black) > .container > .section-title {
+      position: sticky; top: 0.75rem; z-index: 3; width: fit-content;
+      padding: 0.05em 0.25em; margin-left: -0.25em; border-radius: 0.2em; transform-origin: 0 0;
+      animation: title-shrink linear both; animation-timeline: --band; animation-range: contain 5rem contain 14rem;
+    }
+    @keyframes title-shrink {
+      to { scale: 0.45; background: var(--black); color: var(--yellow); box-shadow: 0.12em 0.12em 0 0 var(--yellow); text-shadow: none; }
+    }
+  }
+}
+
 /* Dot-circle ornament (replaces circlePattern.svg) */
 .dots {
   position: absolute; pointer-events: none; aspect-ratio: 1; border-radius: 50%;
