@@ -47,13 +47,17 @@ h1, h2, h3, h4 { font-family: var(--bebas); font-weight: 400; letter-spacing: 0.
 .band--red { background: var(--red); color: var(--white); }
 .section-title { font-size: clamp(3rem, 9vw, 6rem); margin-bottom: clamp(1.5rem, 4vw, 2.5rem); text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18); }
 
-/* Wavy edge at the top of a band: the previous band's color scallops into this one.
-   Usage: <div class="wave" style="--wave: var(--black)" aria-hidden="true" /> as first child of .band */
-.wave {
-  position: absolute; inset: 0 0 auto 0; height: 22px;
-  background: radial-gradient(circle at 50% 0, var(--wave) 11px, transparent 12px) 0 0 / 30px 22px repeat-x;
-  pointer-events: none;
+/* Section dividers: the original hand-drawn curve_line SVGs from v2, repeated across the top of a band.
+   Pick the one named after the color of the band ABOVE. Usage: <div class="curve curve--black" aria-hidden="true" /> */
+.curve {
+  position: absolute; inset: 0 0 auto 0; height: 60px; pointer-events: none;
+  background: var(--curve) 0 0 / contain repeat-x;
 }
+.curve--black { --curve: url("/assets/curve_line.svg"); }
+.curve--blue { --curve: url("/assets/curve_line1.svg"); }
+.curve--yellow { --curve: url("/assets/curve_line2.svg"); }
+.curve--white { --curve: url("/assets/curve_line3.svg"); }
+.curve--red { --curve: url("/assets/curve_line4.svg"); }
 
 /* Dot-circle ornament (replaces circlePattern.svg) */
 .dots {

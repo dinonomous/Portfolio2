@@ -1,23 +1,23 @@
-.section { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
-.wave { display: block; width: 100%; height: 22px; }
-.wave path { fill: none; stroke: var(--white); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.section { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+/* Original v2 hero divider (curve_line.svg). */
+.wave { height: clamp(36px, 5svh, 60px); background: url("/assets/curve_line.svg") 0 0 / contain repeat-x; }
 
-.bento { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; padding-block: 1.5rem 1.75rem; }
+.bento { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; padding-block: clamp(0.5rem, 2svh, 1.5rem) clamp(0.75rem, 2svh, 1.75rem); }
 .tile {
-  position: relative; overflow: hidden; min-width: 0; min-height: 10rem;
-  display: grid; align-content: space-between; gap: 1.25rem; padding: 1.25rem 1.4rem 1.1rem;
+  position: relative; overflow: hidden; min-width: 0; min-height: clamp(5rem, 12svh, 10rem);
+  display: grid; align-content: space-between; gap: clamp(0.4rem, 1.5svh, 1.25rem); padding: clamp(0.75rem, 2svh, 1.25rem) 1.4rem clamp(0.7rem, 1.8svh, 1.1rem);
   border-radius: 1.5rem; color: var(--black); text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 a.tile:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--white); }
-.tile h3 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18); }
+.tile h3 { font-size: clamp(1.8rem, min(4.5vw, 5.5svh), 3.4rem); text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18); }
 .tile p, .tile :global(.dive), .pdfs { position: relative; z-index: 1; }
 .orn {
   position: absolute; right: -2.5rem; bottom: -2.5rem; width: 9rem; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(2, 2, 11, 0.55) 2px, transparent 2.6px) 0 0 / 11px 11px;
 }
 .projects { background: var(--blue); color: var(--white); grid-row: span 2; }
-.big { font: 400 clamp(3rem, 7vw, 4.8rem)/0.85 var(--bebas); color: var(--yellow); position: relative; z-index: 1; }
+.big { font: 400 clamp(2.4rem, min(7vw, 8svh), 4.8rem)/0.85 var(--bebas); color: var(--yellow); position: relative; z-index: 1; }
 .skills { background: var(--yellow); }
 .exp { background: var(--white); }
 .cv { background: var(--red); color: var(--white); grid-column: span 2; }
@@ -29,20 +29,20 @@ a.tile:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--w
 }
 .pdfs a:hover { box-shadow: 5px 5px 0 0 var(--yellow); }
 
-.proof { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 0.85rem; }
-.proof a {
-  display: grid; gap: 0.25rem; height: 100%; padding: 0.9rem 1rem; text-decoration: none;
-  border: 2px solid var(--white); border-radius: 1rem; box-shadow: var(--blueshadow);
-}
-.proof a:hover { border-color: var(--yellow); }
-.proof b { font: 400 2.2rem/1 var(--bebas); color: var(--yellow); letter-spacing: 0.02em; }
-.proof span { font-size: 0.88rem; line-height: 1.35; opacity: 0.9; }
-
 @media (max-width: 40rem) {
-  .bento { grid-template-columns: 1fr 1fr; }
-  .projects, .cv { grid-row: auto; grid-column: span 2; }
+  /* Compact 2x2 so all four tiles fit under the hero on a phone. */
+  /* Compact: three small tiles in a row, CV across the bottom, so all four fit under the hero. */
+  .bento { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .projects { grid-row: auto; }
+  .cv { grid-column: 1 / -1; }
+  .tile { min-height: 0; padding: 0.7rem 0.75rem; gap: 0.5rem; border-radius: 1rem; }
+  .tile h3 { font-size: clamp(1.2rem, 6.4vw, 1.7rem); }
+  .tile :global(.dive) { font-size: 1rem; gap: 0.4rem; }
+  .tile :global(.dive)::before { width: 1.25rem; }
+  .tile p, .big, .orn { display: none; }
+  .pdfs a { padding: 0.4rem 0.7rem; font-size: 1.05rem; }
 }
-@media (max-width: 22.5rem) {
-  .bento { grid-template-columns: 1fr; }
-  .projects, .cv { grid-column: auto; }
+/* Short laptop screens: drop the Experience blurb so both tile rows stay above the fold. */
+@media (min-width: 40.01rem) and (max-height: 820px) {
+  .exp p { display: none; }
 }

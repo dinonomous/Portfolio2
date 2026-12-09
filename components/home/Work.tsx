@@ -17,7 +17,7 @@ export function Work() {
   const more = work.filter((w) => !w.featured);
   return (
     <section id="work" aria-labelledby="work-title" className="band band--blue">
-      <div className="wave" style={{ "--wave": "var(--black)" } as React.CSSProperties} aria-hidden="true" />
+      <div className="curve curve--black" aria-hidden="true" />
       <div className="container">
         <h2 id="work-title" className="section-title">Projects</h2>
         <Rail label="Featured projects">

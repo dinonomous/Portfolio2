@@ -72,7 +72,7 @@ export default async function CaseStudy({ params }: Props) {
 
       <main id="main">
         <section className="band band--red" aria-labelledby="tldr">
-          <div className="wave" style={{ "--wave": "var(--black)" } as React.CSSProperties} aria-hidden="true" />
+          <div className="curve curve--black" aria-hidden="true" />
           <div className={`container ${styles.tldr}`}>
             <h2 id="tldr" className="dive">TL;DR</h2>
             <p>{w.tagline}</p>
@@ -90,7 +90,7 @@ export default async function CaseStudy({ params }: Props) {
           const id = `s-${n}`;
           return (
             <section key={id} className={`band band--${band}`} aria-labelledby={id}>
-              <div className="wave" style={{ "--wave": `var(--${before})` } as React.CSSProperties} aria-hidden="true" />
+              <div className={`curve curve--${before}`} aria-hidden="true" />
               <div className="container">
                 <p className="dive">{String(n + 1).padStart(2, "0")} · {KICKER[s.kind]}</p>
                 <h2 id={id} className={styles.sectionTitle}>{s.title}</h2>
@@ -109,7 +109,7 @@ export default async function CaseStudy({ params }: Props) {
       </main>
 
       <nav className={`band band--${pagerBand}`} aria-label="More work">
-        <div className="wave" style={{ "--wave": `var(--${lastBand})` } as React.CSSProperties} aria-hidden="true" />
+        <div className={`curve curve--${lastBand}`} aria-hidden="true" />
         <div className={`container ${styles.pager}`}>
           <Link href={`/work/${prev.slug}`} rel="prev">
             <span>← Previous</span>

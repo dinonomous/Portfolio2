@@ -9,7 +9,7 @@ const all: Cert[] = certs.jsonData.flatMap((g) => g.certificates as Cert[]);
 export function Recognition() {
   return (
     <section id="certifications" aria-labelledby="cert-title" className="band band--white">
-      <div className="wave" style={{ "--wave": "var(--yellow)" } as React.CSSProperties} aria-hidden="true" />
+      <div className="curve curve--yellow" aria-hidden="true" />
       <div className="container">
         <h2 id="cert-title" className="section-title">Recognition</h2>
 

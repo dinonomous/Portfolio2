@@ -25,7 +25,7 @@ function Row({ icon, title, children }: { icon: string; title: string; children:
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="band band--black">
-      <div className="wave" style={{ "--wave": "var(--red)" } as React.CSSProperties} aria-hidden="true" />
+      <div className="curve curve--red" aria-hidden="true" />
       <div className="container">
         <h2 id="contact-title" className="section-title">Let&apos;s talk</h2>
         <p className={styles.lede}>{profile.availabilityLong}</p>

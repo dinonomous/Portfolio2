@@ -4,7 +4,7 @@ import styles from "./Sections.module.css";
 export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="band band--yellow">
-      <div className="wave" style={{ "--wave": "var(--blue)" } as React.CSSProperties} aria-hidden="true" />
+      <div className="curve curve--blue" aria-hidden="true" />
       <div className="container">
         <h2 id="skills-title" className="section-title">Skills</h2>
         <ul className={styles.skillGrid}>

@@ -7,9 +7,9 @@ export const profile = {
   role: "Software Engineer · Backend & Cloud",
   aliasRole: "Agentic AI Engineer · LLM Systems",
   intro:
-    "Final-year CSE at SRM, 9.3 CGPA. Research intern at Samsung R&D, then founding engineer and tech lead at SpazorLabs.",
+    "B.Tech CSE at SRM, final year, 9.3 CGPA. Research intern at Samsung R&D, then founding engineer and tech lead at SpazorLabs.",
   aliasIntro:
-    "LangGraph pipelines, model routing with eval gates, on-device vision models. Same person, the other résumé.",
+    "LangGraph pipelines, model routing with eval gates, on-device vision models. B.Tech CSE at SRM, same person, the other résumé.",
   availability: "Available now · SDE & AI roles",
   availabilityLong: "Available now for SDE and AI engineering roles, anywhere in India or remote.",
   location: "Hyderabad, India",

@@ -4,7 +4,7 @@ import styles from "./Sections.module.css";
 export function Experience() {
   return (
     <section id="experience" aria-labelledby="exp-title" className="band band--red">
-      <div className="wave" style={{ "--wave": "var(--white)" } as React.CSSProperties} aria-hidden="true" />
+      <div className="curve curve--white" aria-hidden="true" />
       <div className="container">
         <h2 id="exp-title" className="section-title">Experience</h2>
         <div className={styles.accordion}>
