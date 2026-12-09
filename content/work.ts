@@ -35,9 +35,11 @@ export const work: Work[] = [
     links: { live: "https://narrator.dineshwar.me" },
     stack: ["Electron", "LangGraph", "ONNX Runtime", "Cloudflare Workers", "Terraform", "GitHub Actions"],
     metrics: [
-      { value: "92%", label: "panel recall on unseen chapters" },
-      { value: "0.97", label: "face recall against teacher labels" },
-      { value: "−26%", label: "AI cost per video" },
+      // ₹ figures from the owner; the rest from naratorApp/paper/icme2027/MEASUREMENTS.md (2026-11-20).
+      { value: "₹20", label: "per 5 min of narrated video, vs ~₹50 for competing tools" },
+      { value: "86% vs 71%", label: "panels found: our on-device detector vs Claude Sonnet 5.5" },
+      { value: "2.3×", label: "faster face matching on CPU after INT8 quantization" },
+      { value: "12 h", label: "of narration generated end to end by the agent pipeline" },
     ],
     pipeline: ["Chapter", "Panel detector", "Vision LLM", "Narration + memory", "TTS", "Render"],
     featured: true,
@@ -111,9 +113,10 @@ export const work: Work[] = [
     links: {},
     stack: ["Electron", "FastAPI", "LangGraph", "LangChain", "LiteLLM", "Redis", "SQLite"],
     metrics: [
-      { value: "133/133", label: "scenes on a 204-page script" },
-      { value: "~15×", label: "lower LLM cost per script" },
-      { value: "−83%", label: "output tokens" },
+      { value: "Months → days", label: "directors' breakdown work, in real-world testing" },
+      { value: "~15×", label: "cheaper per script: each task routed to the cheapest model that passes evals" },
+      { value: "95% / 90%", label: "recall / accuracy floor, enforced by CI eval gates" },
+      { value: "15", label: "typed tools for the editing agent, guarded against prompt injection" },
     ],
     pipeline: ["Screenplay", "Scene boundaries", "Per-scene extraction", "Map-reduce summary", "Excel + call sheets"],
     featured: true,

@@ -1,14 +1,38 @@
-.railWrap { display: grid; gap: 1rem; }
-.rail {
-  list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(30rem, 86%);
-  gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-  padding: 0.25rem 0.5rem 1.25rem 0.25rem; scrollbar-color: var(--yellow) transparent;
-}
-.card { scroll-snap-align: start; min-width: 0; }
+/* Projects stack vertically: text left, visual right on wide screens. */
+.list { list-style: none; display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+.card { min-width: 0; }
 .card article {
-  height: 100%; display: grid; align-content: start; gap: 0.85rem; padding: 1.25rem;
+  display: grid; grid-template-columns: 1fr minmax(0, 1.1fr); align-items: center; gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
   background: rgba(2, 2, 11, 0.82); border-radius: 1.5rem; box-shadow: 6px 6px 0 0 var(--yellow);
 }
+.text { display: grid; align-content: start; gap: 0.85rem; min-width: 0; }
+.visual { display: grid; gap: 0.75rem; min-width: 0; }
+@media (max-width: 48rem) {
+  .card article { grid-template-columns: 1fr; }
+}
+
+.more { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.more summary { list-style: none; width: fit-content; margin-inline: auto; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.more[open] .open, .more:not([open]) .close { display: none; }
+
+/* Sticky title: stays at the top through the section and shrinks into a sticker once you scroll in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: contain 0px contain 1px)) {
+    .section { view-timeline: --work block; }
+    .title {
+      position: sticky; top: 0.75rem; z-index: 3; width: fit-content;
+      padding: 0.05em 0.25em; margin-left: -0.25em; border-radius: 0.2em; transform-origin: 0 0;
+      animation: shrink linear both; animation-timeline: --work; animation-range: contain 5rem contain 14rem;
+    }
+    @keyframes shrink {
+      to { scale: 0.45; background: var(--black); color: var(--yellow); box-shadow: 0.12em 0.12em 0 0 var(--yellow); text-shadow: none; }
+    }
+  }
+}
+
 .kind { font: 400 1rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--white); opacity: 0.75; }
 .name { font-size: clamp(2.4rem, 6vw, 3rem); color: var(--yellow); }
 .stackLine { font: 400 1.1rem/1.25 var(--bebas); letter-spacing: 0.05em; opacity: 0.85; }
@@ -36,21 +60,3 @@
 .stats dt { font-size: 0.8rem; line-height: 1.3; opacity: 0.85; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: auto; }
 .status { font: 400 1rem/1 var(--bebas); letter-spacing: 0.06em; opacity: 0.8; }
-
-.arrows { display: flex; gap: 0.75rem; justify-content: flex-end; }
-.arrow {
-  width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%;
-  background: var(--black); border: 2px solid var(--white); box-shadow: 4px 4px 1px 1px var(--yellow);
-}
-
-.subhead { font-size: clamp(2rem, 5vw, 2.75rem); margin: clamp(2.5rem, 6vw, 3.5rem) 0 1rem; }
-.more { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 0.85rem; }
-.more a {
-  display: grid; gap: 0.35rem; height: 100%; padding: 1rem 1.1rem; text-decoration: none;
-  border: 2px solid var(--white); border-radius: 1rem; box-shadow: 4px 4px 0 0 var(--black);
-}
-.more a:hover { border-color: var(--yellow); }
-.moreName { font: 400 1.7rem/1 var(--bebas); color: var(--yellow); }
-.moreKind { font: 400 0.95rem/1 var(--bebas); letter-spacing: 0.06em; opacity: 0.8; }
-.earlier { margin-top: 1.5rem; line-height: 2.2; }
-.earlier a { display: inline-block; padding-block: 0.4rem; text-decoration-color: var(--yellow); text-underline-offset: 4px; }
