@@ -24,13 +24,7 @@
 .shotName { font: 400 clamp(2.5rem, 9vw, 4rem)/0.9 var(--bebas); color: var(--white); text-shadow: 4px 4px 0 var(--blue); text-align: center; }
 .video { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
 .shot:has(.video) { padding: 0; }
-.arch { background: var(--red); opacity: 0; visibility: hidden; overflow: auto; }
-.lens[data-on="true"] .arch { opacity: 1; visibility: visible; }
-.lens[data-on="true"] .shot { opacity: 0; visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .arch, .shot { transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
-  .lens[data-on="true"] .arch, .lens[data-on="false"] .shot { transition: opacity 0.35s ease, visibility 0s; }
-}
+.arch { background: var(--red); opacity: 0; visibility: hidden; overflow: auto; } /* GSAP crossfade in Lens.tsx */
 .lensBtn { justify-self: start; }
 
 .stats { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }

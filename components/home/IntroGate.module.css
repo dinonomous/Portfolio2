@@ -2,26 +2,22 @@
   position: fixed; inset: 0; z-index: 90; overflow: hidden;
   display: grid; place-content: center; justify-items: center; gap: 1.25rem;
   background: var(--black); color: var(--white);
-  animation: lift 0.9s cubic-bezier(0.7, 0, 0.3, 1) 1.5s forwards;
+  animation: lift 0.9s /* no-JS fallback only */ cubic-bezier(0.7, 0, 0.3, 1) 1.5s forwards;
 }
 .gate[hidden] { display: none; }
-.lifted { animation: lift-now 0.6s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
-@keyframes lift-now { to { transform: translateY(-100%); visibility: hidden; } }
 @keyframes lift { to { transform: translateY(-100%); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .gate { display: none; } }
 
 .name { font: 400 clamp(2.5rem, 9vw, 4rem)/1 var(--bebas); letter-spacing: 0.06em; }
-.dotsA, .dotsB { width: min(30rem, 70vw); animation: spin 18s linear infinite; }
+.dotsA, .dotsB { width: min(30rem, 70vw); }
 .dotsA { left: -8rem; bottom: -6rem; }
-.dotsB { right: -6rem; top: -8rem; animation-direction: reverse; }
+.dotsB { right: -6rem; top: -8rem; }
 .spinner {
   width: 3.5rem; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, var(--white) 2.2px, transparent 2.8px) 0 0 / 10px 10px;
   -webkit-mask: radial-gradient(circle, transparent 38%, #000 40% 68%, transparent 71%);
   mask: radial-gradient(circle, transparent 38%, #000 40% 68%, transparent 71%);
-  animation: spin 2.4s linear infinite;
 }
-@keyframes spin { to { rotate: 1turn; } }
 .dive {
   min-height: 2.75rem; min-width: 6rem; padding: 0 1.25rem;
   background: var(--white); color: var(--black); border: 2px solid var(--red); border-radius: 999px;

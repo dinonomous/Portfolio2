@@ -8,7 +8,7 @@ const SHOWN = 3; // the rest sit behind "View more" so the section stays short
 
 function Card({ w }: { w: W }) {
   return (
-    <li className={styles.card}>
+    <li className={styles.card} data-anim="rise">
       <article aria-labelledby={`w-${w.slug}`}>
         <div className={styles.text}>
           <p className={styles.kind}>{w.kind}{w.period ? ` · ${w.period}` : ""}</p>

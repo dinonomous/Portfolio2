@@ -11,24 +11,24 @@ export function Bento() {
       <h2 id="overview-title" className="visually-hidden">Overview</h2>
       <div className={styles.wave} aria-hidden="true" />
       <div className={`container ${styles.bento}`}>
-        <a href="#work" className={`${styles.tile} ${styles.projects}`} data-cursor="dive">
+        <a href="#work" className={`${styles.tile} ${styles.projects}`} data-intro="tile" data-cursor="dive">
           <h3>Projects</h3>
           <span className={styles.big}>{featured.length} shipped</span>
           <p>{featured.map((w) => w.name).join(", ")}</p>
           <span className="dive">Dive</span>
           <span className={styles.orn} aria-hidden="true" />
         </a>
-        <a href="#skills" className={`${styles.tile} ${styles.skills}`} data-cursor="dive">
+        <a href="#skills" className={`${styles.tile} ${styles.skills}`} data-intro="tile" data-cursor="dive">
           <h3>Skills</h3>
           <span className="dive">Dive</span>
           <span className={styles.orn} aria-hidden="true" />
         </a>
-        <a href="#experience" className={`${styles.tile} ${styles.exp}`} data-cursor="dive">
+        <a href="#experience" className={`${styles.tile} ${styles.exp}`} data-intro="tile" data-cursor="dive">
           <h3>Experience</h3>
           <p>{companies.join(" · ")}</p>
           <span className="dive">Dive</span>
         </a>
-        <div className={`${styles.tile} ${styles.cv}`}>
+        <div className={`${styles.tile} ${styles.cv}`} data-intro="tile">
           <h3>Recruiter&apos;s CV</h3>
           <div className={styles.pdfs}>
             {[profile.resumes.sde, profile.resumes.ai].map((r) => (

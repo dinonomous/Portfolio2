@@ -36,11 +36,7 @@
   display: grid; place-items: center; border-radius: 50%;
   background: var(--black); border: 2px solid var(--white); box-shadow: var(--blueshadow);
 }
-/* Fade in once the visitor has scrolled; visible by default where unsupported */
-@supports (animation-timeline: scroll()) {
-  .toTop { animation: show linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-  @keyframes show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
-}
+/* Fades in after the first screen: GSAP in components/Motion.tsx. */
 @media (max-width: 40rem) {
   .round { width: 48px; height: 48px; }
   .line { width: 1rem; }

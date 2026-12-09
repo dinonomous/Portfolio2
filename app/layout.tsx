@@ -1,3 +1,4 @@
+import { Motion } from "@/components/Motion";
 import type { Metadata, Viewport } from "next";
 import { Baumans, Bebas_Neue, Lexend } from "next/font/google";
 import { profile } from "@/content/profile";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        <Motion />
         <JsonLd />
         <CommandPalette projects={work.map(({ slug, name }) => ({ slug, name }))} />
       </body>

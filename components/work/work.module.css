@@ -41,7 +41,6 @@
   position: relative; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem;
   padding: clamp(1.25rem, 4vw, 3.5rem); border-radius: 1.5rem;
   background: var(--bg); color: var(--fg); box-shadow: 8px 8px 0 0 var(--blue);
-  view-transition-name: slide;
 }
 .slide[data-c="1"] { --bg: var(--white); }
 .slide[data-c="2"] { --bg: var(--blue); --fg: var(--white); --accent: var(--yellow); box-shadow: 8px 8px 0 0 var(--yellow); }
@@ -65,5 +64,4 @@
 .controls :global(.btn) { min-width: 2.75rem; }
 .progress { flex: 1; display: grid; gap: 0.35rem; font: 400 1.1rem/1 var(--bebas); letter-spacing: 0.05em; text-align: center; }
 .track { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--white) 20%, transparent); overflow: hidden; }
-.fill { height: 100%; background: var(--yellow); transition: width 0.2s ease; }
-@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+.fill { width: 0; height: 100%; background: var(--yellow); } /* width animated by GSAP in Deck.tsx */

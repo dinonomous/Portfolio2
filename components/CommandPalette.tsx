@@ -1,5 +1,5 @@
 "use client";
-
+import { gsap, MOTION } from "@/lib/gsap";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { profile } from "@/content/profile";
@@ -20,6 +20,7 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
       trigger.current = from instanceof HTMLElement ? from : null;
       d.showModal();
       setOpen(true);
+      if (matchMedia(MOTION).matches) gsap.fromTo(d, { autoAlpha: 0, x: -6, y: -6, scale: 0.98 }, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.22, ease: "back.out(2)", clearProps: "all" });
     };
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

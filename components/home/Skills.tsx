@@ -7,9 +7,9 @@ export function Skills() {
       <div className="curve curve--blue" aria-hidden="true" />
       <div className="container">
         <h2 id="skills-title" className="section-title">Skills</h2>
-        <dl className={`reveal ${styles.sheet}`}>
+        <dl className={styles.sheet}>
           {skills.map((g) => (
-            <div key={g.group} className={styles.row}>
+            <div key={g.group} className={styles.row} data-anim="rise">
               <dt>{g.group}</dt>
               <dd>
                 <ul className={styles.tags}>

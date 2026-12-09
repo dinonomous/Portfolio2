@@ -13,12 +13,12 @@ export function Hero() {
         <div className={styles.layer}>
           <span className={`dots ${styles.dotsA}`} aria-hidden="true" />
           <div className={styles.text} data-mask-big>
-            <h1 className={styles.name}>{first} {rest.join(" ")}</h1>
-            <p className={styles.role}>{profile.role}</p>
-            <p className={styles.intro}>{profile.intro}</p>
-            <p className={styles.sticker}>{profile.availability}</p>
+            <h1 className={styles.name} data-intro="text">{first} {rest.join(" ")}</h1>
+            <p className={styles.role} data-intro="text">{profile.role}</p>
+            <p className={styles.intro} data-intro="text">{profile.intro}</p>
+            <p className={styles.sticker} data-intro="text">{profile.availability}</p>
           </div>
-          <Image className={styles.photo} src="/assets/photoFrame.png" alt={`Portrait of ${profile.name}`}
+          <Image className={styles.photo} data-intro="photo" src="/assets/photoFrame.png" alt={`Portrait of ${profile.name}`}
             width={489} height={494} sizes="(max-width: 40rem) 6rem, 16rem" preload />
         </div>
       }

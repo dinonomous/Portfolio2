@@ -8,8 +8,7 @@ export function Experience() {
       <div className="curve curve--white" aria-hidden="true" />
       <div className="container">
         <h2 id="exp-title" className="section-title">Experience</h2>
-        <div id="exp-track" className={styles.track} style={{ "--n": experience.length } as React.CSSProperties}>
-        <div className={`${styles.accordion} ${styles.stage}`}>
+        <div id="exp-stage" className={`${styles.accordion} ${styles.stage}`}>
           {experience.map((r, i) => (
             <details key={r.company} className={styles.item} open={i === 0}>
               <summary>
@@ -19,9 +18,9 @@ export function Experience() {
                   <span className={styles.meta}>{r.period} · {r.place}</span>
                   <span className={styles.sumText}>{r.summary}</span>
                 </span>
-                <span className={styles.toggle} aria-hidden="true" />
+                <span className={styles.toggle} aria-hidden="true" data-toggle />
               </summary>
-              <div className={styles.body}>
+              <div className={styles.body} data-body>
                 <ul className={styles.bullets}>
                   {r.bullets.map((b) => <li key={b}>{b}</li>)}
                 </ul>
@@ -32,14 +31,13 @@ export function Experience() {
             </details>
           ))}
         </div>
-        </div>
 
-        <ScrollOpen track="exp-track" />
+        <ScrollOpen stage="exp-stage" />
 
         <h2 id="edu-title" className={styles.eduTitle}>Education</h2>
         <ul className={styles.edu} aria-labelledby="edu-title">
           {education.map((e) => (
-            <li key={e.school}>
+            <li key={e.school} data-anim="rise">
               <p className={styles.eduWhen}>{e.period}</p>
               <div>
                 <h3>{e.school}</h3>

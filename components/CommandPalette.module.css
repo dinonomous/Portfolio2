@@ -21,7 +21,4 @@
 .group { font: 400 0.85rem/1 var(--baum); opacity: 0.7; white-space: nowrap; }
 .empty { padding: 1rem 1.25rem; }
 .foot { border-top: 2px dashed rgba(2, 2, 11, 0.3); padding: 0.6rem 1.25rem; font-size: 0.85rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .dialog[open] { animation: pop 0.14s ease-out; }
-  @keyframes pop { from { opacity: 0; transform: translate(-4px, -4px); } }
-}
+/* Open animation: GSAP in CommandPalette.tsx */

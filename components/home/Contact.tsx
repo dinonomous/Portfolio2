@@ -11,7 +11,7 @@ const more = [
 
 function Row({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) {
   return (
-    <li className={styles.row}>
+    <li className={styles.row} data-anim="rise">
       <span className={styles.round}><img src={icon} alt="" width={28} height={28} /></span>
       <span className={styles.line} aria-hidden="true" />
       <div className={styles.body}>
@@ -61,7 +61,7 @@ export function Footer() {
             <img src="/assets/components/telegram.svg" alt="Telegram" width={22} height={22} /></a></li>
         </ul>
       </div>
-      <a href="#top" className={styles.toTop} data-cursor="scroll up">
+      <a href="#top" className={styles.toTop} data-cursor="scroll up" data-anim="totop">
         <img src="/assets/alt-arrow-up-svgrepo-com.svg" alt="" width={24} height={24} />
         <span className="visually-hidden">Back to top</span>
       </a>

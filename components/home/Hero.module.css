@@ -1,11 +1,8 @@
 @property --mask-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 
+/* --mask-r / --mask-x / --mask-y are driven by GSAP in HeroMask.tsx. */
 .hero { position: relative; display: grid; overflow: hidden; --mask-r: 0px; }
 .hero > * { grid-area: 1 / 1; min-width: 0; }
-.hero[data-hover="on"] { --mask-r: 1.25rem; }  /* small dot, like v2 */
-.hero[data-hover="big"] { --mask-r: 13rem; }  /* over the whole text block */
-.hero[data-reveal="true"] { --mask-r: 160vmax; }
-@media (prefers-reduced-motion: no-preference) { .hero { transition: --mask-r 0.45s ease; } }
 
 .layer {
   position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 1.5rem;

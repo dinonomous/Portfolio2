@@ -10,7 +10,7 @@ const SHOWN = 4;
 
 function CertCard({ c }: { c: Cert }) {
   return (
-    <li className={styles.cert}>
+    <li className={styles.cert} data-anim="rise">
       <div className={styles.certImg}>
         <Image src={encodeURI(c.imgSrc.replace(/^\./, ""))} alt={`${c.title} certificate`} fill
           sizes="(max-width: 40rem) 90vw, (max-width: 64rem) 45vw, 18rem" />
@@ -32,7 +32,7 @@ export function Recognition() {
       <div className="container">
         <h2 id="cert-title" className="section-title">Recognition</h2>
 
-        <article className={styles.featured}>
+        <article className={styles.featured} data-anim="rise">
           <span className={`dots ${styles.featuredDots}`} aria-hidden="true" />
           <p className={styles.eyebrow}>{featuredCert.issuer} · {featuredCert.period}</p>
           <h3>{featuredCert.title}</h3>

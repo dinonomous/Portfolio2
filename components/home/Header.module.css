@@ -24,9 +24,6 @@
 }
 .cmdk { min-width: 2.75rem; font-family: var(--bebas); font-size: 1.1rem; letter-spacing: 0.05em; }
 .vinyl[aria-pressed="true"] { border-color: var(--yellow); }
-.spinning { animation: spin 2.5s linear infinite; }
-@keyframes spin { to { rotate: 1turn; } }
-@media (prefers-reduced-motion: reduce) { .spinning { animation: none; } }
 
 @media (max-width: 40rem) {
   /* Two compact rows: icons + tools, then nav. */
