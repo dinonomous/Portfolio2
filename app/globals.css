@@ -62,7 +62,7 @@ h1, h2, h3, h4 { font-family: var(--bebas); font-weight: 400; letter-spacing: 0.
 
 /* "View more": native <details> whose summary is a .btn. */
 .more { margin-top: clamp(1.25rem, 3vw, 2rem); }
-.more summary { list-style: none; width: fit-content; margin-inline: auto; }
+.more summary { list-style: none; width: fit-content; }
 .more summary::-webkit-details-marker { display: none; }
 .more[open] summary { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
 .more[open] .more-open, .more:not([open]) .more-close { display: none; }

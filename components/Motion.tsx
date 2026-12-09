@@ -44,9 +44,15 @@ export function Motion() {
 
       // 3. Section titles stick (CSS) and shrink into a sticker with a fading band-colored strip (GSAP scrub).
       gsap.utils.toArray<HTMLElement>(".band:not(.band--black) > .container > .section-title").forEach((t) => {
-        gsap.fromTo(t, { scale: 1, "--fade": 0 }, {
-          scale: 0.45, "--fade": 1, ease: "none", transformOrigin: "0 0",
-          scrollTrigger: { trigger: t.closest(".band"), start: "top+=80 top", end: "top+=224 top", scrub: 0.4 },
+        const band = t.closest(".band");
+        gsap.fromTo(t, { scale: 1 }, {
+          scale: 0.45, ease: "none", transformOrigin: "0 0",
+          scrollTrigger: { trigger: band, start: "top+=80 top", end: "top+=224 top", scrub: 0.4 },
+        });
+        // The strip is fully opaque early, before content can slide under a half-faded strip.
+        gsap.fromTo(t, { "--fade": 0 }, {
+          "--fade": 1, ease: "none",
+          scrollTrigger: { trigger: band, start: "top+=80 top", end: "top+=130 top", scrub: true },
         });
       });
 

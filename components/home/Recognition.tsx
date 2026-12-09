@@ -43,7 +43,12 @@ export function Recognition() {
 
         <h3 className={styles.subhead}>Hackathons &amp; leadership</h3>
         <ul className={styles.achievements}>
-          {achievements.map((a) => <li key={a}>{a}</li>)}
+          {achievements.map((a) => (
+            <li key={a.line} data-anim="rise">
+              <p className={styles.achStat}>{a.stat} <span>{a.of}</span></p>
+              <p>{a.text}</p>
+            </li>
+          ))}
         </ul>
 
         <h3 className={styles.subhead}>Certificates</h3>

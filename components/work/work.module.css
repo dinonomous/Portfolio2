@@ -4,7 +4,7 @@
 .header { overflow: hidden; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
 .header :global(.dots) { width: clamp(14rem, 40vw, 26rem); right: -6rem; top: -4rem; }
 .header > :global(.container) { position: relative; }
-.back { display: inline-block; margin-bottom: clamp(2rem, 6vw, 3.5rem); font: 400 1.2rem/1 var(--bebas); letter-spacing: 0.05em; text-decoration: none; }
+.back { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: clamp(1.25rem, 5vw, 2.75rem); font: 400 1.2rem/1 var(--bebas); letter-spacing: 0.05em; text-decoration: none; }
 .back:hover { color: var(--yellow); }
 .kicker { font: 400 1.15rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--yellow); }
 .title { position: relative; font-size: clamp(3.5rem, 14vw, 9rem); margin-block: 0.4rem 1.25rem; overflow-wrap: anywhere; text-shadow: 4px 4px 0 var(--blue); }
@@ -14,9 +14,11 @@
 .actions kbd { font: inherit; background: var(--black); color: var(--yellow); border-radius: 4px; padding: 0.1rem 0.35rem; }
 
 .tldr p { font: 400 clamp(1.25rem, 3vw, 1.75rem)/1.45 var(--read); max-width: 40ch; margin-bottom: 2rem; }
-.metrics { list-style: none; display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.metrics { list-style: none; display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.heroShot { position: relative; aspect-ratio: 16 / 9; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-radius: 1.25rem; overflow: hidden; border: 2px solid var(--white); box-shadow: 8px 8px 0 0 var(--blue); }
+.heroShot img { object-fit: cover; object-position: top; }
 .metrics li { display: grid; gap: 0.25rem; }
-.metrics b { font: 400 clamp(3rem, 11vw, 5.5rem)/0.9 var(--bebas); font-weight: 400; color: var(--yellow); text-shadow: 3px 3px 0 var(--black); }
+.metrics b { font: 400 clamp(2.6rem, 6vw, 4.5rem)/0.9 var(--bebas); white-space: nowrap; font-weight: 400; color: var(--yellow); text-shadow: 3px 3px 0 var(--black); }
 .metrics span { font-size: 1rem; opacity: 0.9; }
 
 .sectionTitle { font-size: clamp(2.5rem, 8vw, 5rem); margin-block: 0.75rem clamp(1.25rem, 3vw, 2rem); overflow-wrap: anywhere; max-width: 22ch; }

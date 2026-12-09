@@ -147,7 +147,7 @@ export default function ResumePage() {
         <section id="achievements" className={s.section} aria-labelledby="achievements-h">
           <H2 id="achievements"><span id="achievements-h">Achievements</span></H2>
           <ul className={s.bullets}>
-            {achievements.map((a) => <li key={a}>{a}</li>)}
+            {achievements.map((a) => <li key={a.line}>{a.line}</li>)}
           </ul>
         </section>
       </div>

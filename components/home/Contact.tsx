@@ -29,6 +29,11 @@ export function Contact() {
       <div className="container">
         <h2 id="contact-title" className="section-title">Let&apos;s talk</h2>
         <p className={styles.lede}>{profile.availabilityLong}</p>
+        <div className={styles.cta}>
+          <a className="btn btn--yellow" href={`mailto:${profile.email}`} data-cursor="write">Email me</a>
+          <a className="btn" href={profile.resumes.sde.href} download data-cursor="download">{profile.resumes.sde.label} ↓</a>
+          <a className="btn" href={profile.resumes.ai.href} download data-cursor="download">{profile.resumes.ai.label} ↓</a>
+        </div>
         <ul className={styles.rows}>
           <Row icon="/assets/letter-svgrepo-com.svg" title="Email">
             <CopyEmail email={profile.email} />

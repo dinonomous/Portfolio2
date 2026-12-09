@@ -1,14 +1,17 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Pipeline } from "@/components/Pipeline";
 import type { Work } from "@/content/work";
 import { gsap, MOTION } from "@/lib/gsap";
 import styles from "./Work.module.css";
 
-// "Under the hood": GSAP crossfades the visual panel to the project's pipeline diagram,
-// then drops the pipeline stages in one after another.
+// Visual panel for a project card. With a screenshot or video, "Under the hood" crossfades it (GSAP)
+// to the pipeline diagram and drops the stages in one after another. Without media, the diagram is
+// the visual: it's more informative than a placeholder.
 export function Lens({ work: w }: { work: Pick<Work, "slug" | "name" | "pipeline" | "media"> }) {
-  const [on, setOn] = useState(false);
+  const hasMedia = !!(w.media?.image || w.media?.video);
+  const [on, setOn] = useState(!hasMedia);
   const shot = useRef<HTMLDivElement>(null);
   const arch = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -29,15 +32,19 @@ export function Lens({ work: w }: { work: Pick<Work, "slug" | "name" | "pipeline
     <>
       <div id={id} className={styles.lens}>
         <div ref={shot} className={styles.shot} aria-hidden={on}>
-          {w.media?.video ? <LazyVideo src={w.media.video} poster={w.media.poster} /> : <span className={styles.shotName}>{w.name}</span>}
+          {w.media?.video ? <LazyVideo src={w.media.video} poster={w.media.poster} />
+            : w.media?.image ? <Image className={styles.image} src={w.media.image} alt={`${w.name} home page`} fill sizes="(max-width: 48rem) 92vw, 36rem" />
+            : <span className={styles.shotName}>{w.name}</span>}
         </div>
         <div ref={arch} className={styles.arch} aria-hidden={!on}>
           <Pipeline stages={w.pipeline} label={`${w.name} architecture`} />
         </div>
       </div>
-      <button type="button" className={`btn ${styles.lensBtn}`} aria-pressed={on} aria-controls={id} onClick={() => setOn((v) => !v)}>
-        Under the hood
-      </button>
+      {hasMedia && (
+        <button type="button" className={`btn ${styles.lensBtn}`} aria-pressed={on} aria-controls={id} onClick={() => setOn((v) => !v)}>
+          {on ? "Show the product" : "Under the hood"}
+        </button>
+      )}
     </>
   );
 }

@@ -21,7 +21,7 @@ export type Work = {
   metrics: { value: string; label: string }[];
   pipeline: string[]; // shown by the "Under the hood" lens
   featured: boolean;
-  media?: { video?: string; poster?: string };
+  media?: { video?: string; poster?: string; image?: string };
   sections: Section[];
 };
 
@@ -33,6 +33,7 @@ export const work: Work[] = [
     kind: "Own product",
     status: "live",
     links: { live: "https://narrator.dineshwar.me" },
+    media: { image: "/assets/work/narrator.png" }, // live site, captured 2026-12-09
     stack: ["Electron", "LangGraph", "ONNX Runtime", "Cloudflare Workers", "Terraform", "GitHub Actions"],
     metrics: [
       // ₹ figures from the owner; the rest from naratorApp/paper/icme2027/MEASUREMENTS.md (2026-11-20).

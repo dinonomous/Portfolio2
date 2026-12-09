@@ -28,7 +28,7 @@
 .text { container-type: inline-size; }
 .name { font: 400 clamp(2rem, min(12.5cqi, 12svh), 6.5rem)/0.9 var(--bebas); text-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35); white-space: nowrap; }
 .role { font: 400 clamp(1.1rem, min(3vw, 3.6svh), 2rem)/1.2 var(--baum); margin-top: 0.5rem; }
-.intro { max-width: 34rem; margin-top: clamp(0.4rem, 1.5svh, 1rem); opacity: 0.9; }
+.intro { max-width: 34rem; margin-top: clamp(0.4rem, 1.5svh, 1rem); }
 .sticker {
   display: inline-block; margin-top: clamp(0.6rem, 2svh, 1.25rem); padding: 0.6rem 0.9rem; border-radius: 8px;
   background: var(--yellow); color: var(--black); font: 400 1.15rem/1 var(--bebas); letter-spacing: 0.04em;

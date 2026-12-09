@@ -1,5 +1,5 @@
 .page { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(4rem, 8vw, 6rem); }
-.back { text-decoration: none; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.back { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
 
 /* Header */
 .head { position: relative; padding-bottom: 2rem; border-bottom: 3px solid var(--white); box-shadow: 0 4px 0 0 var(--blue); }
@@ -13,7 +13,7 @@
   transform: rotate(-1.5deg);
 }
 .meta { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 1.25rem; }
-.meta a { text-underline-offset: 3px; }
+.meta a { display: inline-block; padding-block: 0.6rem; text-underline-offset: 3px; }
 .downloads { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin-top: 1.75rem; }
 .dl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .big { font-size: 1.35rem; padding: 0.95rem 1.4rem; min-height: 3.25rem; }
@@ -50,7 +50,7 @@
 .metrics div { display: flex; flex-direction: column-reverse; background: var(--black); color: var(--white); border-radius: 10px; padding: 0.45rem 0.65rem; max-width: 12rem; }
 .metrics dd { font: 400 1.7rem/1 var(--bebas); color: var(--yellow); }
 .metrics dt { font-size: 0.8rem; line-height: 1.25; }
-.more { text-decoration: none; margin-top: 0.4rem; }
+.more { min-height: 2.75rem;  text-decoration: none; margin-top: 0.4rem; }
 
 /* Skills */
 .skills { display: grid; gap: 0.9rem; }

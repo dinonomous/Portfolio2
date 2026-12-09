@@ -1,8 +1,62 @@
 {
   "jsonData": [
     {
-      "group": "group1",
+      "group": "all",
       "certificates": [
+        {
+          "imgSrc": "./assets/images/Personalcertificates/AWSCloudArchitet.png",
+          "title": "AWS Academy: Cloud Architecting",
+          "text": "Successfully Completed: 40 Hours. AWS Cloud Architect with expertise in designing, securing, and optimizing cloud infrastructure to deliver high-performance solutions that meet business objectives.",
+          "verify": "https://www.credly.com/badges/d69da1e4-1ddd-4ebd-9c6a-6a900955a153/public_url"
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/AWSAIML.png",
+          "title": "AWS Academy: Machine Learning Foundations",
+          "text": "Successfully Completed: 20 Hours . This experience ignited my passion for Artificial Intelligence. I'm eager to keep learning and growing in this exciting space!",
+          "verify": "https://www.credly.com/badges/fbc3ed6f-8672-4c80-b24e-36c9259e80b4/public_url"
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/implement-load-balancing-on-compute-engine-skill-ba.png",
+          "title": "Google Cloud Implement Load Balancing on Compute Engine",
+          "text": "Successfully implemented a basic HTTP(S) Load Balancer on Google Cloud Platform's Compute Engine to distribute traffic across a pool of virtual machines, improving application scalability and high availability.",
+          "verify": "https://www.credly.com/badges/6d8c43b2-163e-46ba-96cf-f0a600d69671/public_url"
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/alrxy core.png",
+          "title": "Alteryx Designer Core Certification",
+          "text": "thorough understanding of the Alteryx Designer environment.I am able to use the core toolset to clean, prepare, blend, parse, transform, and analyze data.",
+          "verify": "https://www.credly.com/badges/8cf504a0-77ae-4e3a-acdf-55a018875fc3/public_url"
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/AWSCloudPractitioner.png",
+          "title": "AWS Academy: Cloud Foundations",
+          "text": "Successfully Completed: 20 Hours. Demonstrated a strong foundation in cloud computing concepts and a comprehensive understanding of the AWS Cloud platform through achieving the AWS Certified Cloud Practitioner certification.",
+          "verify": "https://www.credly.com/badges/a2a7fbd2-9124-446e-953a-73e99e09987f/public_url"
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/altrxy foundation.png",
+          "title": "Alteryx Foundational Micro-Credential",
+          "text": "have a basic understanding of data analytics concepts and key Designer functionality.I can identify data types and data formats as well as recognize the foundational elements of Alteryx Designer and associate the most used tools with their functionality.",
+          "verify": "https://www.credly.com/badges/65f2c9d5-8361-402b-b027-c5b4874e850d/public_url"
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/RedbullHackathon.jpg",
+          "title": "Red Bull Basement Hackathon",
+          "text": "I participated in the REDBULL BASEMENT HACKATHON, held on 31st August, where we developed an innovative website that detects drowsiness in real-time. The system uses live video capture and a Python-based machine learning model to track the iris and assess signs of drowsiness. This project demonstrates the integration of computer vision and AI for practical applications like driver safety monitoring.",
+          "verify": null
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/hacktricksHackathon.png",
+          "title": "SRM HackTrix Hackathon",
+          "text": "Hackathon experience at HackTrix honed teamwork, problem-solving, and rapid development through collaboration on a prototype for Implimentation of AIML.",
+          "verify": null
+        },
+        {
+          "imgSrc": "./assets/images/Personalcertificates/PairHackathon.jpg",
+          "title": "Hackathon Pair Programming",
+          "text": "Our team developed a Python backend model that extracts both text and images from PDFs using text recognition. The extracted data is then organized and categorized into Excel format for easy reference and management.",
+          "verify": null
+        },
         {
           "imgSrc": "./assets/images/Personalcertificates/AICTEAIML.png",
           "title": "AICTE: AI & ML Virtual Internship",
@@ -20,53 +74,7 @@
           "title": "AICTE: Data Analytics Process Automation Virtual Internship",
           "text": "Successfully Completed: 10 weeks (April - June 2024). thorough understanding of the Alteryx Designer environment.I am able to use the core toolset to clean, prepare, blend, parse, transform, and analyze data.",
           "verify": "https://aictecert.eduskillsfoundation.org/pages/home/verify.php?cert=cc7fe6d7107b35f1f49a139b9dd54c69"
-        }
-        
-      ]
-    },
-    {
-      "group": "group2",
-      "certificates": [
-        {
-          "imgSrc": "./assets/images/Personalcertificates/altrxy foundation.png",
-          "title": "Alteryx Foundational Micro-Credential",
-          "text": "have a basic understanding of data analytics concepts and key Designer functionality.I can identify data types and data formats as well as recognize the foundational elements of Alteryx Designer and associate the most used tools with their functionality.",
-          "verify": "https://www.credly.com/badges/65f2c9d5-8361-402b-b027-c5b4874e850d/public_url"
         },
-        {
-          "imgSrc": "./assets/images/Personalcertificates/alrxy core.png",
-          "title": "Alteryx Designer Core Certification",
-          "text": "thorough understanding of the Alteryx Designer environment.I am able to use the core toolset to clean, prepare, blend, parse, transform, and analyze data.",
-          "verify": "https://www.credly.com/badges/8cf504a0-77ae-4e3a-acdf-55a018875fc3/public_url"
-        }
-      ]
-    },
-    {
-      "group": "group3",
-      "certificates": [
-        {
-          "imgSrc": "./assets/images/Personalcertificates/AWSCloudPractitioner.png",
-          "title": "AWS Academy: Cloud Foundations",
-          "text": "Successfully Completed: 20 Hours. Demonstrated a strong foundation in cloud computing concepts and a comprehensive understanding of the AWS Cloud platform through achieving the AWS Certified Cloud Practitioner certification.",
-          "verify": "https://www.credly.com/badges/a2a7fbd2-9124-446e-953a-73e99e09987f/public_url"
-        },
-        {
-          "imgSrc": "./assets/images/Personalcertificates/AWSCloudArchitet.png",
-          "title": "AWS Academy: Cloud Architecting",
-          "text": "Successfully Completed: 40 Hours. AWS Cloud Architect with expertise in designing, securing, and optimizing cloud infrastructure to deliver high-performance solutions that meet business objectives.",
-          "verify": "https://www.credly.com/badges/d69da1e4-1ddd-4ebd-9c6a-6a900955a153/public_url"
-        },
-        {
-          "imgSrc": "./assets/images/Personalcertificates/AWSAIML.png",
-          "title": "AWS Academy: Machine Learning Foundations",
-          "text": "Successfully Completed: 20 Hours . This experience ignited my passion for Artificial Intelligence. I'm eager to keep learning and growing in this exciting space!",
-          "verify": "https://www.credly.com/badges/fbc3ed6f-8672-4c80-b24e-36c9259e80b4/public_url"
-        }
-      ]
-    },
-    {
-      "group": "group4",
-      "certificates": [
         {
           "imgSrc": "./assets/images/Personalcertificates/CPP.png",
           "title": "Beginning C++ Programming - From Beginner to Beyond",
@@ -81,54 +89,20 @@
         },
         {
           "imgSrc": "./assets/images/Personalcertificates/Googleclouf.png",
-          "title": "QDC Google Cloud Work Shop Organization",
+          "title": "QDC Google Cloud Workshop Organization",
           "text": "Acted as a subject matter expert at a Google Cloud workshop, assisting attendees with their questions and explaining complex topics. This experience leveraged my knowledge of Google Cloud.",
-          "verify": null
-        }
-      ]
-    },
-    {
-      "group": "group5",
-      "certificates": [
-        {
-          "imgSrc": "./assets/images/Personalcertificates/RedbullHackathon.jpg",
-          "title": "REDBULL BASEMENT HACKATHON",
-          "text": "I participated in the REDBULL BASEMENT HACKATHON, held on 31st August, where we developed an innovative website that detects drowsiness in real-time. The system uses live video capture and a Python-based machine learning model to track the iris and assess signs of drowsiness. This project demonstrates the integration of computer vision and AI for practical applications like driver safety monitoring.",
-          "verify": null
-        },
-        {
-          "imgSrc": "./assets/images/Personalcertificates/PairHackathon.jpg",
-          "title": "HACKATHON PAIR PROGRAMMING",
-          "text": "Our team developed a Python backend model that extracts both text and images from PDFs using text recognition. The extracted data is then organized and categorized into Excel format for easy reference and management.",
           "verify": null
         },
         {
           "imgSrc": "./assets/images/Personalcertificates/HealthAIConclave.jpg",
-          "title": "SRM ACM HEALTH CONCLAVE",
+          "title": "SRM ACM Health Conclave",
           "text": "At the SRM ACM Health Conclave, we proposed an innovative EEG device integrated with AI technology. This device aims to map spatial images and detect anomalies, offering a cost-effective alternative to CT and MRI scans for post-checkup diagnostics.",
           "verify": null
-        }
-      ]
-    },
-    {
-      "group": "group6",
-      "certificates": [
-        {
-          "imgSrc": "./assets/images/Personalcertificates/implement-load-balancing-on-compute-engine-skill-ba.png",
-          "title": "Google Cloud Implement Load Balancing on Compute Engine",
-          "text": "Successfully implemented a basic HTTP(S) Load Balancer on Google Cloud Platform's Compute Engine to distribute traffic across a pool of virtual machines, improving application scalability and high availability.",
-          "verify": "https://www.credly.com/badges/6d8c43b2-163e-46ba-96cf-f0a600d69671/public_url"
         },
         {
           "imgSrc": "./assets/images/Personalcertificates/figma design.png",
-          "title": "Figma Desi",
+          "title": "Figma Design",
           "text": "Expanded my design skillset by participating in a hands-on Figma workshop focused on UI/UX for App Development (March 1, 2024).",
-          "verify": null
-        },
-        {
-          "imgSrc": "./assets/images/Personalcertificates/hacktricksHackathon.png",
-          "title": "SRM HackTrix Hackaton",
-          "text": "Hackathon experience at HackTrix honed teamwork, problem-solving, and rapid development through collaboration on a prototype for Implimentation of AIML.",
           "verify": null
         }
       ]

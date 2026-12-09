@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pipeline } from "@/components/Pipeline";
@@ -67,6 +68,11 @@ export default async function CaseStudy({ params }: Props) {
           <ul className="chips" aria-label="Stack">
             {w.stack.map((t) => <li key={t} className="chip">{t}</li>)}
           </ul>
+          {w.media?.image && (
+            <div className={styles.heroShot}>
+              <Image src={w.media.image} alt={`${w.name} home page`} fill priority sizes="(max-width: 64rem) 92vw, 70rem" />
+            </div>
+          )}
         </div>
       </header>
 

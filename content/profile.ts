@@ -133,11 +133,16 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Engineering", items: ["Data Structures & Algorithms", "System Design", "OOP", "Operating Systems", "DBMS", "Computer Networks"] },
 ];
 
+// `line` is the CV sentence (résumé page); stat/of/text split it for the homepage cards.
 export const achievements = [
-  "Top 5 of 2,000 teams at UltraThon, for a Web3 hiring platform with RAG-powered vector search over candidate profiles.",
-  "Top 10 of 200 teams at the RedBull hackathon, for a driver drowsiness detector built in OpenCV.",
-  "Led the GameForge Club web dev team, managing and mentoring 10+ developers on gaming-adjacent web projects.",
-  "Associate Web Dev Head at CodeNex Club, driving backend architecture decisions across student-led software projects.",
+  { stat: "Top 5", of: "of 2,000 teams", text: "UltraThon: a Web3 hiring platform with RAG-powered vector search over candidate profiles.",
+    line: "Top 5 of 2,000 teams at UltraThon, for a Web3 hiring platform with RAG-powered vector search over candidate profiles." },
+  { stat: "Top 10", of: "of 200 teams", text: "RedBull hackathon: a driver drowsiness detector built in OpenCV.",
+    line: "Top 10 of 200 teams at the RedBull hackathon, for a driver drowsiness detector built in OpenCV." },
+  { stat: "10+", of: "developers led", text: "GameForge Club web dev team: managed and mentored developers on gaming-adjacent web projects.",
+    line: "Led the GameForge Club web dev team, managing and mentoring 10+ developers on gaming-adjacent web projects." },
+  { stat: "Assoc. Head", of: "web dev, CodeNex Club", text: "Drove backend architecture decisions across student-led software projects.",
+    line: "Associate Web Dev Head at CodeNex Club, driving backend architecture decisions across student-led software projects." },
 ];
 
 export const featuredCert = {
