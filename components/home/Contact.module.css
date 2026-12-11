@@ -1,28 +1,26 @@
 .section { position: relative; overflow: clip; }
 .dots { width: 30rem; right: -10rem; top: 6rem; }
 @media (max-width: 56rem) { .dots { display: none; } }
-.grid { display: grid; grid-template-columns: 1fr minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; margin-top: 2.5rem; }
 @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } }
-.info { display: grid; gap: 1.5rem; align-content: start; }
-.status {
-  justify-self: start; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem;
-  border: 1.5px solid var(--white); border-radius: 999px; font: 400 1.05rem/1 var(--bebas); letter-spacing: 0.06em;
-}
-.pulse { width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
-@media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2s infinite; } }
-@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
-.lede { max-width: 34rem; font-size: 1.15rem; }
-.facts { list-style: none; display: grid; gap: 0; border-block: 1px solid rgba(229, 212, 237, 0.25); }
-.fact { display: flex; align-items: center; gap: 1rem; padding-block: 0.9rem; min-width: 0; }
-.fact + .fact { border-top: 1px solid rgba(229, 212, 237, 0.25); }
+.info { display: grid; gap: 2rem; align-content: start; }
+.lede { max-width: 40rem; font-size: 1.15rem; }
+
+/* Original v2 rows: round icon, a short connector, then the pill. */
+.rows { list-style: none; display: grid; gap: 2rem; }
+.row { display: flex; align-items: center; min-width: 0; }
 .round {
-  flex: none; width: 48px; height: 48px; display: grid; place-items: center;
-  border: 2px solid var(--white); border-radius: 50%; box-shadow: var(--blueshadow);
+  flex: none; width: 60px; height: 60px; display: grid; place-items: center;
+  border: 2px solid var(--white); border-radius: 50%; box-shadow: var(--blueshadow); background: var(--black);
 }
-.factBody { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
-.factBody h3 { font-size: 1rem; letter-spacing: 0.08em; opacity: 0.7; }
-.value { color: var(--yellow); font-size: 1.1rem; overflow-wrap: anywhere; }
-.email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; }
+.line { flex: none; width: 2rem; height: 3px; border-radius: 1.5px; background: var(--white); }
+.body {
+  flex: 1; min-width: 0; display: grid; gap: 0.4rem; padding: 1rem 1.25rem;
+  border: 2px solid var(--white); border-radius: 35px; box-shadow: var(--blueshadow);
+}
+.body h3 { font-size: 1.6rem; }
+.value { color: var(--yellow); font-size: 1.15rem; overflow-wrap: anywhere; }
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
 .email a { text-decoration-color: var(--yellow); text-underline-offset: 4px; }
 .copy {
   min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999px;
@@ -34,29 +32,48 @@
 .sites a:not(:hover) { text-decoration: none; }
 .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-/* Message form: the site's card language, white border + purple offset shadow, on the light band colour. */
+/* The form is a letter in the same pill language: the envelope badge hangs off the top edge and is
+   tied to the card by the same connector, and the note field is ruled like writing paper. */
 .form {
-  position: relative; display: grid; gap: 1.1rem; padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--white); color: var(--black); border-radius: 26px; box-shadow: 8px 8px 0 0 var(--blue);
+  position: relative; display: grid; gap: 1.4rem; margin-top: 30px;
+  padding: 2.6rem clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  background: var(--black); border: 2px solid var(--white); border-radius: 35px; box-shadow: var(--blueshadow);
 }
-.formTitle { font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; }
-.field { display: grid; gap: 0.35rem; }
-.field span { font: 400 1.05rem/1 var(--bebas); letter-spacing: 0.08em; }
+.formIcon {
+  position: absolute; top: -30px; left: 2rem; width: 60px; height: 60px; display: grid; place-items: center;
+  border: 2px solid var(--white); border-radius: 50%; background: var(--black); box-shadow: var(--blueshadow);
+}
+.formTitle { font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; color: var(--yellow); }
+.field { display: grid; gap: 0.2rem; }
+.field span { font: 400 1.1rem/1 var(--bebas); letter-spacing: 0.08em; opacity: 0.75; transition: color 0.2s, opacity 0.2s; }
+.field:focus-within span { color: var(--yellow); opacity: 1; }
 .field input, .field textarea {
-  width: 100%; font: inherit; font-size: 1rem; color: var(--black); background: #fff;
-  border: 2px solid var(--black); border-radius: 14px; padding: 0.75rem 0.9rem; min-height: 2.75rem;
-  transition: box-shadow 0.2s, translate 0.2s;
+  width: 100%; font: inherit; font-size: 1.05rem; color: var(--white); background: transparent;
+  border: 0; border-bottom: 2px solid rgba(229, 212, 237, 0.45); border-radius: 0; padding: 0.55rem 0; min-height: 2.75rem;
+  transition: border-color 0.2s;
 }
-.field textarea { resize: vertical; min-height: 8rem; }
-.field input:focus-visible, .field textarea:focus-visible { outline: none; box-shadow: 4px 4px 0 0 var(--blue); translate: -2px -2px; }
-.field textarea::placeholder { color: #6b6170; }
+.field textarea {
+  resize: vertical; min-height: 8rem; border-bottom: 0; line-height: 2rem; padding: 0;
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 2px), rgba(229, 212, 237, 0.3) calc(2rem - 2px) 2rem);
+  background-attachment: local;
+}
+.field input:focus-visible { outline: none; border-color: var(--yellow); }
+.field textarea:focus-visible { outline: none; background-image: repeating-linear-gradient(transparent 0 calc(2rem - 2px), rgba(244, 224, 77, 0.55) calc(2rem - 2px) 2rem); }
+.field textarea::placeholder { color: rgba(229, 212, 237, 0.45); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .formFoot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
-.formFoot :global(.btn) { box-shadow: 4px 4px 0 0 var(--black); }
 .formFoot :global(.btn):disabled { opacity: 0.6; cursor: progress; }
 .sent, .failed { font-size: 0.95rem; flex: 1; min-width: 12rem; }
-.sent { color: #166534; }
-.failed { color: var(--red); font-weight: 600; }
+.sent { color: var(--yellow); }
+.failed { color: #ff8a8a; }
+
+@media (max-width: 40rem) {
+  .round, .formIcon { width: 48px; height: 48px; }
+  .formIcon { top: -24px; }
+  .line { width: 1rem; }
+  .body { padding: 0.9rem 1rem; border-radius: 24px; }
+  .form { border-radius: 24px; }
+}
 
 .footer { border-top: 3px solid var(--white); padding-block: 1.5rem 2rem; }
 @media (max-width: 40rem) { .footer { padding-bottom: 5.5rem; } } /* clear the fixed back-to-top button */

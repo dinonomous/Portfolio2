@@ -10,11 +10,12 @@ const more = [
   { name: "LinkedIn", href: profile.links.linkedin },
 ];
 
-function Fact({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) {
+function Row({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) {
   return (
-    <li className={styles.fact}>
-      <span className={styles.round}><img src={icon} alt="" width={24} height={24} /></span>
-      <div className={styles.factBody}>
+    <li className={styles.row} data-anim="rise">
+      <span className={styles.round}><img src={icon} alt="" width={28} height={28} /></span>
+      <span className={styles.line} aria-hidden="true" />
+      <div className={styles.body}>
         <h3>{title}</h3>
         {children}
       </div>
@@ -29,26 +30,25 @@ export function Contact() {
       <span className={`dots ${styles.dots}`} aria-hidden="true" />
       <div className="container">
         <h2 id="contact-title" className="section-title">Let&apos;s talk</h2>
+        <p className={styles.lede}>{profile.availabilityLong}</p>
         <div className={styles.grid}>
-          <div className={styles.info} data-anim="rise">
-            <p className={styles.status}><span className={styles.pulse} aria-hidden="true" />{profile.availability}</p>
-            <p className={styles.lede}>{profile.availabilityLong} Send a note here or mail me directly.</p>
-            <ul className={styles.facts}>
-              <Fact icon="/assets/letter-svgrepo-com.svg" title="Email">
+          <div className={styles.info}>
+            <ul className={styles.rows}>
+              <Row icon="/assets/letter-svgrepo-com.svg" title="Email">
                 <CopyEmail email={profile.email} />
-              </Fact>
-              <Fact icon="/assets/point-on-map-svgrepo-com.svg" title="Based in">
+              </Row>
+              <Row icon="/assets/point-on-map-svgrepo-com.svg" title="Location">
                 <p className={styles.value}>{profile.location}</p>
-              </Fact>
-              <Fact icon="/assets/computer-svgrepo-com.svg" title="Elsewhere">
+              </Row>
+              <Row icon="/assets/computer-svgrepo-com.svg" title="More sites">
                 <p className={styles.sites}>
                   {more.map((m) => (
                     <a key={m.name} href={m.href} target="_blank" rel="noreferrer" data-cursor="visit">{m.name}</a>
                   ))}
                 </p>
-              </Fact>
+              </Row>
             </ul>
-            <div className={styles.cta}>
+            <div className={styles.cta} data-anim="rise">
               <a className="btn" href={profile.resumes.sde.href} download data-cursor="download">{profile.resumes.sde.label} ↓</a>
               <a className="btn" href={profile.resumes.ai.href} download data-cursor="download">{profile.resumes.ai.label} ↓</a>
             </div>

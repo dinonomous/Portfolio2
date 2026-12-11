@@ -9,7 +9,8 @@ export function ContactForm() {
   useEffect(() => { if (state?.ok) form.current?.reset(); }, [state]);
   return (
     <form ref={form} action={action} className={styles.form} data-anim="rise" aria-labelledby="form-title">
-      <h3 id="form-title" className={styles.formTitle}>Send a message</h3>
+      <span className={styles.formIcon} aria-hidden="true"><img src="/assets/letter-svgrepo-com.svg" alt="" width={28} height={28} /></span>
+      <h3 id="form-title" className={styles.formTitle}>Drop me a line</h3>
       <label className={styles.field}>
         <span>Name</span>
         <input name="name" required maxLength={100} autoComplete="name" />
@@ -19,7 +20,7 @@ export function ContactForm() {
         <input name="email" type="email" required maxLength={200} autoComplete="email" />
       </label>
       <label className={styles.field}>
-        <span>Message</span>
+        <span>Your note</span>
         <textarea name="message" required minLength={10} maxLength={5000} rows={5}
           placeholder="Role, team, or what you'd like to build" />
       </label>
@@ -27,7 +28,7 @@ export function ContactForm() {
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.trap} />
       <div className={styles.formFoot}>
         <button type="submit" className="btn btn--yellow" disabled={pending} data-cursor="send">
-          {pending ? "Sending…" : "Send message →"}
+          {pending ? "Sending…" : "Send it →"}
         </button>
         <p role="status" className={state?.ok ? styles.sent : styles.failed}>{state?.msg}</p>
       </div>
