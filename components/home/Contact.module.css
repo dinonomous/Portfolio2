@@ -35,7 +35,7 @@
 /* The form is a letter in the same pill language: the envelope badge hangs off the top edge and is
    tied to the card by the same connector, and the note field is ruled like writing paper. */
 .form {
-  position: relative; display: grid; gap: 1.4rem; margin-top: 30px;
+  position: relative; display: grid; gap: 1.4rem;
   padding: 2.6rem clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
   background: var(--black); border: 2px solid var(--white); border-radius: 35px; box-shadow: var(--blueshadow);
 }
