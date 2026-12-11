@@ -19,7 +19,7 @@ export function ContactForm() {
         <span>Email</span>
         <input name="email" type="email" required maxLength={200} autoComplete="email" />
       </label>
-      <label className={styles.field}>
+      <label className={`${styles.field} ${styles.grow}`}>
         <span>Your note</span>
         <textarea name="message" required minLength={10} maxLength={5000} rows={5}
           placeholder="Role, team, or what you'd like to build" />
