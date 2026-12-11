@@ -1,9 +1,12 @@
 .section { position: relative; overflow: clip; }
 .dots { width: 30rem; right: -10rem; top: 6rem; }
 @media (max-width: 56rem) { .dots { display: none; } }
-.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; margin-top: 2.5rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
 @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } }
 .info { display: grid; gap: 2rem; align-content: start; }
+.info :global(.section-title) { margin-bottom: 1rem; }
+.form { margin-top: 0.6rem; } /* line the card up with the cap height of the title */
+@media (max-width: 56rem) { .form { margin-top: 30px; } } /* stacked: room for the hanging envelope */
 .lede { max-width: 40rem; font-size: 1.15rem; }
 
 /* Original v2 rows: round icon, a short connector, then the pill. */

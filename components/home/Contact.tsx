@@ -29,10 +29,12 @@ export function Contact() {
       <div className="curve curve--red" aria-hidden="true" />
       <span className={`dots ${styles.dots}`} aria-hidden="true" />
       <div className="container">
-        <h2 id="contact-title" className="section-title">Let&apos;s talk</h2>
-        <p className={styles.lede}>{profile.availabilityLong}</p>
         <div className={styles.grid}>
           <div className={styles.info}>
+            <div>
+              <h2 id="contact-title" className="section-title">Let&apos;s talk</h2>
+              <p className={styles.lede}>{profile.availabilityLong}</p>
+            </div>
             <ul className={styles.rows}>
               <Row icon="/assets/letter-svgrepo-com.svg" title="Email">
                 <CopyEmail email={profile.email} />
