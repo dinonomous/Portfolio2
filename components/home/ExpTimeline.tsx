@@ -40,11 +40,20 @@ export function ExpTimeline({ stage }: { stage: string }) {
         gsap.fromTo(inn.querySelectorAll("header > *, p, li"), { autoAlpha: 0, y: 18 * dir },
           { autoAlpha: 1, y: 0, duration: 0.45, delay: 0.2, stagger: 0.025, ease: "power2.out", overwrite: true });
       };
+      // Pull Education up by the dot area's height, so it slides over the dots during the last stretch
+      // of the pin instead of leaving an empty band; re-measured on every refresh (resize).
+      const area = el.querySelector<HTMLElement>("[data-fill-area]")!;
+      const edu = document.querySelector<HTMLElement>("[data-edu]");
+      const dots = area.querySelectorAll(".dots");
+      const pull = () => edu && gsap.set(edu, { marginTop: -area.offsetHeight - 24 });
+      pull();
       const st = ScrollTrigger.create({
+        onRefreshInit: pull,
         trigger: el, pin: true, start: "top top+=104", end: () => `+=${(n - 1) * innerHeight * 0.6}`,
         snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: "power2.inOut" },
         onUpdate: (self) => {
           gsap.set(fill, { scaleY: self.progress });
+          gsap.set(dots, { rotate: (k) => (k ? -1 : 1) * self.progress * 90 });
           show(Math.round(self.progress * (n - 1)));
         },
       });
@@ -60,6 +69,7 @@ export function ExpTimeline({ stage }: { stage: string }) {
         delete el.dataset.pinned;
         steps.forEach((b) => { b.removeAttribute("data-on"); b.removeAttribute("data-done"); b.removeAttribute("aria-current"); });
         gsap.set(panels, { clearProps: "all" });
+        if (edu) gsap.set(edu, { clearProps: "marginTop" });
         panels.forEach((p) => gsap.set(p.querySelectorAll("header > *, p, li"), { clearProps: "all" }));
       };
     });

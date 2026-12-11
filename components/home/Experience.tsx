@@ -44,10 +44,16 @@ export function Experience() {
               </article>
             ))}
           </div>
+          {/* Fills the pinned stage below the cards on tall screens; Education slides up over it. */}
+          <div className={styles.expFill} aria-hidden="true" data-fill-area>
+            <span className="dots" />
+            <span className="dots" />
+          </div>
         </div>
 
         <ExpTimeline stage="exp-stage" />
 
+        <div className={styles.eduWrap} data-edu>
         <h2 id="edu-title" className={styles.eduTitle}>Education</h2>
         <ul className={styles.edu} aria-labelledby="edu-title">
           {education.map((e) => (
@@ -58,6 +64,7 @@ export function Experience() {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );
