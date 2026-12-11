@@ -49,54 +49,70 @@
 }
 .verify:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
 
-/* Experience (maroon): native <details>. */
-/* One continuous serpentine line: each item draws its top and bottom edges plus one rounded side,
-   alternating right/left, and overlaps the next by the border width so the curves join exactly. */
-.accordion { display: grid; --line: 2px solid var(--white); --r: 35px; }
-.item { border-block: var(--line); }
-.item + .item { margin-top: -2px; }
-.item:nth-child(odd) { border-right: var(--line); border-radius: 0 var(--r) var(--r) 0; }
-.item:nth-child(even) { border-left: var(--line); border-radius: var(--r) 0 0 var(--r); }
-.item:nth-child(odd) summary, .item:nth-child(odd) .body { padding-left: 0; }
-.item:nth-child(even) summary, .item:nth-child(even) .body { padding-right: 0; }
-.item summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem;
-  padding: 1.25rem clamp(1rem, 3vw, 1.75rem); min-height: 2.75rem; border-radius: inherit;
+/* Experience (maroon). Default (phones, reduced motion, no JS): a vertical timeline of role cards.
+   Pinned scene (ExpTimeline.tsx sets data-pinned): index rail on the left, panels crossfade in one cell. */
+.exp { --line: rgba(229, 212, 237, 0.28); }
+.rail { display: none; }
+.panels { display: grid; gap: 1.75rem; position: relative; padding-left: 2rem; }
+.panels::before { content: ""; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--line); }
+.panel {
+  position: relative; display: grid; gap: 1rem; align-content: start;
+  padding: clamp(1.25rem, 3vw, 2rem); border: 2px solid var(--white); border-radius: 22px;
+  background: rgba(2, 2, 11, 0.18); box-shadow: var(--blueshadow);
 }
-.item summary::-webkit-details-marker { display: none; }
-.sumMain { display: grid; gap: 0.3rem; flex: 1; min-width: 0; }
-.roleTitle { font: 400 clamp(1.6rem, 4vw, 2.2rem)/1 var(--bebas); color: var(--yellow); letter-spacing: 0.02em; }
-.company { font: 400 1.25rem/1.1 var(--bebas); letter-spacing: 0.05em; }
-.meta { font-size: 0.9rem; opacity: 0.8; }
-.sumText { font-size: 0.98rem; }
-.toggle {
-  flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--white);
-  background: url("/assets/arrow-to-down-left-svgrepo-com.svg") center / 55% no-repeat;
+.panel::before {
+  content: ""; position: absolute; left: calc(-2rem + 0.4rem - 7px); top: 2rem;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--red);
 }
-/* GSAP rotates the toggle (ScrollOpen.tsx); this is the reduced-motion state. */
-@media (prefers-reduced-motion: reduce) { .item[open] .toggle { rotate: -90deg; } }
-.body { display: grid; gap: 1rem; padding: 0 clamp(1rem, 3vw, 1.75rem) 1.5rem; }
-.bullets { display: grid; gap: 0.6rem; padding-left: 1.2rem; max-width: 60rem; }
+.panelNo {
+  position: absolute; top: 0.5rem; right: 1.25rem; font: 400 clamp(3.5rem, 8vw, 6.5rem)/1 var(--bebas);
+  color: transparent; -webkit-text-stroke: 1.5px rgba(229, 212, 237, 0.3); pointer-events: none;
+}
+.panelHead { display: grid; gap: 0.35rem; padding-right: 4.5rem; }
+.panelWhen { font: 400 1.05rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--yellow); }
+.roleTitle { font: 400 clamp(1.9rem, 4.5vw, 2.9rem)/0.95 var(--bebas); color: var(--yellow); letter-spacing: 0.02em; }
+.company { font: 400 1.35rem/1.1 var(--bebas); letter-spacing: 0.05em; }
+.meta { font: 400 0.9rem/1.3 var(--baum); letter-spacing: 0; opacity: 0.8; }
+.lead { font-size: 1.08rem; padding-left: 0.9rem; border-left: 3px solid var(--yellow); max-width: 52rem; }
+.bullets { display: grid; gap: 0.55rem; padding-left: 1.2rem; max-width: 60rem; font-size: 0.96rem; }
 .bullets li::marker { color: var(--yellow); }
-.body :global(.chips) { list-style: none; }
-.eduTitle { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: clamp(3rem, 7vw, 4.5rem) 0 1.25rem; }
-/* Education: a quiet two-column list, date on the left, matching the experience typography. */
-.edu { list-style: none; display: grid; }
-.edu li { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.4rem 2rem; padding-block: 1.25rem; border-top: 1px solid rgba(229, 212, 237, 0.3); }
-.edu li:last-child { border-bottom: 1px solid rgba(229, 212, 237, 0.3); }
-.edu li > div { display: grid; gap: 0.35rem; max-width: 46rem; }
-.eduWhen { font: 400 1.25rem/1.1 var(--bebas); letter-spacing: 0.05em; color: var(--yellow); }
-.edu h3 { font-size: clamp(1.6rem, 3.5vw, 2rem); }
-@media (max-width: 40rem) { .edu li { grid-template-columns: 1fr; } }
+.panel :global(.chips) { list-style: none; }
 
-
-/* Pinned mode (must match PINNED in ScrollOpen.tsx): ScrollTrigger pins this fixed-height stage.
-   Closed roles shrink to a single header line so the open one always fits. */
-@media (min-width: 48rem) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
-  .stage { height: calc(100svh - 6.5rem); overflow: clip; align-content: start; }
-  .item:not([open]) summary { padding-block: 0.8rem; }
-  .item:not([open]) .sumText, .item:not([open]) .meta { display: none; }
-  .item:not([open]) .roleTitle { font-size: 1.6rem; }
-  .item .bullets { font-size: 0.95rem; gap: 0.45rem; }
+@media (max-width: 40rem) {
+  .panels { padding-left: 1.4rem; }
+  .panels::before { left: 0.2rem; }
+  .panel::before { left: calc(-1.4rem + 0.2rem - 7px); }
+  .panelHead { padding-right: 2.5rem; }
 }
-.body { overflow: hidden; }
+
+.exp[data-pinned] { display: grid; grid-template-columns: minmax(13rem, 17rem) 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.exp[data-pinned] .panels { padding-left: 0; }
+.exp[data-pinned] .panels::before, .exp[data-pinned] .panel::before { display: none; }
+.exp[data-pinned] .panel { grid-area: 1 / 1; }
+.exp[data-pinned] .rail { display: block; position: relative; padding: 0.25rem 0 0.25rem 1.9rem; }
+.rail::before, .railFill { content: ""; position: absolute; left: 0.5rem; top: 1.4rem; bottom: 1.4rem; width: 2px; background: var(--line); }
+.railFill { background: var(--yellow); transform-origin: top; transform: scaleY(0); }
+.rail ol { list-style: none; display: grid; gap: 0.6rem; }
+.railBtn {
+  position: relative; display: grid; gap: 0.2rem; width: 100%; text-align: left; cursor: pointer;
+  font: inherit; color: var(--white); background: none; border: 1.5px solid transparent; border-radius: 14px;
+  padding: 0.65rem 0.85rem; opacity: 0.55; transition: opacity 0.3s, background-color 0.3s, border-color 0.3s;
+}
+.railBtn::before {
+  content: ""; position: absolute; left: calc(-1.9rem + 0.5rem - 7px); top: 50%; translate: 0 -50%;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--red); border: 2px solid var(--white);
+  transition: background-color 0.3s, border-color 0.3s, scale 0.3s;
+}
+.railBtn:hover, .railBtn:focus-visible { opacity: 0.9; }
+.railBtn[data-done]::before { background: var(--yellow); border-color: var(--yellow); }
+.railBtn[data-on] { opacity: 1; border-color: var(--white); background: rgba(2, 2, 11, 0.18); }
+.railBtn[data-on]::before { background: var(--yellow); border-color: var(--yellow); scale: 1.35; }
+.railWhen { font: 400 0.85rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--yellow); }
+.railCo { font: 400 1.45rem/1 var(--bebas); letter-spacing: 0.03em; }
+
+.eduTitle { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: clamp(3rem, 7vw, 4.5rem) 0 1.25rem; }
+/* Education: two cards in the same language as the role panels. */
+.edu { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+.edu li { display: grid; gap: 0.5rem; align-content: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 2px solid var(--white); border-radius: 22px; box-shadow: var(--blueshadow); }
+.eduWhen { font: 400 1.05rem/1 var(--bebas); letter-spacing: 0.08em; color: var(--yellow); }
+.edu h3 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); line-height: 1; }
