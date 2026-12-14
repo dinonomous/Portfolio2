@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pipeline } from "@/components/Pipeline";
+import { FlowDiagram } from "@/components/work/FlowDiagram";
 import { PresentHotkey } from "@/components/work/PresentHotkey";
 import styles from "@/components/work/work.module.css";
 import { getWork, work, type Work } from "@/content/work";
@@ -100,7 +101,9 @@ export default async function CaseStudy({ params }: Props) {
               <div className="container">
                 <p className="dive">{String(n + 1).padStart(2, "0")} · {KICKER[s.kind]}</p>
                 <h2 id={id} className={styles.sectionTitle}>{s.title}</h2>
-                {s.pipeline && (
+                {s.flows ? (
+                  <FlowDiagram flows={s.flows} name={w.name} />
+                ) : s.pipeline && (
                   <div className={styles.pipeBox}>
                     <Pipeline stages={s.pipeline} label={`${w.name} architecture`} />
                   </div>

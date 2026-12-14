@@ -1,3 +1,5 @@
+import { narratorFlows, type Flow } from "./flows";
+
 // Case studies. Numbers must match ~/Documents/resume maker/base/cv.pdf word for word.
 // Client and internship work: no code links, no client screenshots.
 
@@ -7,6 +9,7 @@ export type Section = {
   title: string;
   body: string[]; // paragraphs
   pipeline?: string[]; // architecture only: ordered stages, drawn as a diagram
+  flows?: Flow[]; // architecture only: interactive diagrams (content/flows.ts), replace `pipeline` on the case study
 };
 
 export type Work = {
@@ -65,6 +68,7 @@ export const work: Work[] = [
         kind: "architecture",
         title: "How it works",
         pipeline: ["Chapter", "Panel detector", "Face + bubble detector", "Vision LLM", "Narration + memory", "TTS", "Render"],
+        flows: narratorFlows,
         body: [
           "The desktop app (Electron) does the work locally. Two computer-vision models trained on Kaggle find the panels, faces and speech bubbles.",
           "A vision LLM, orchestrated with LangGraph, reads the panels and writes the narration. It carries character and story memory across chapters. The app then voices the script and renders the video.",
